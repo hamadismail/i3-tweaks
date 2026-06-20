@@ -58,6 +58,12 @@ To configure flatpak, follow these steps:
     ```bash
     flatpak --user override --env=ICON_THEME=Icon-name
     ```
+
+  3. Grant the necessary xdg-desktop-portal permissions:\
+    For Screenshot permissions
+    ```bash
+    flatpak permission-set screenshot screenshot app-name(for ex. org.flameshot.Flameshot) yes
+    ```
     
 4. Open link in browser tab:\
    Manually try to open a URL from the flatpak sandbox
