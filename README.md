@@ -60,12 +60,32 @@ To configure flatpak, follow these steps:
     ```
 
 3. Grant the necessary xdg-desktop-portal permissions:\
-    For Screenshot permissions
+    For Adding Screenshot permissions
     ```bash
     flatpak permission-set screenshot screenshot app-name(for ex. org.flameshot.Flameshot) yes
     ```
+
+   For Reseting Permissions:
+   ```bash
+   flatpak permission-reset --app=org.flameshot.Flameshot screenshot screenshot
+   ```
+   (Replace org.flameshot.Flameshot with your target Flatpak application ID).
+
+   Completely wipe the entire screenshot table.
+   If you want to clear the entire screenshot permission store so every app has to ask for permission again, use flatpak
+   permission-remove:
+
+   ```bash
+   flatpak permission-remove screenshot screenshot
+   ```
+
+   Verify the permissions are gone.
+   You can check the current status of permissions for your app by running:
+   ```bash
+   flatpak permission-show org.flameshot.Flameshot
+   ```
     
-4. Open link in browser tab:\
+5. Open link in browser tab:\
    Manually try to open a URL from the flatpak sandbox
    ```bash
    flatpak run --command=xdg-open com.spotify.Client https://www.google.com
