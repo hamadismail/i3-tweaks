@@ -59,7 +59,7 @@ To configure flatpak, follow these steps:
     flatpak --user override --env=ICON_THEME=Icon-name
     ```
 
-  3. Grant the necessary xdg-desktop-portal permissions:\
+3. Grant the necessary xdg-desktop-portal permissions:\
     For Screenshot permissions
     ```bash
     flatpak permission-set screenshot screenshot app-name(for ex. org.flameshot.Flameshot) yes
