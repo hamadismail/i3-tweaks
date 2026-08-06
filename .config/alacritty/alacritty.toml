@@ -5,6 +5,13 @@
 # https://spec.draculatheme.com
 #
 
+
+# Get theme from theme folder
+# [general]
+# import = [
+#     "~/.config/alacritty/themes/themes/{theme}.toml"
+# ]
+
 [colors.primary]
 
 background = "#282a36"
