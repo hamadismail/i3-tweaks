@@ -265,7 +265,6 @@ bindsym $alt+F4 kill
 
 # Application Launcher (Rofi)
 bindsym $mod+d exec --no-startup-id $launcher
-bindsym Control+space exec --no-startup-id $launcher
 
 # Fallback dmenu launcher (Nord themed)
 bindsym $mod+Shift+d exec --no-startup-id dmenu_run -nf '#D8DEE9' -nb '#2E3440' -sb '#88C0D0' -sf '#2E3440' -fn 'Iosevka Nerd Font-10' -p 'Run:'

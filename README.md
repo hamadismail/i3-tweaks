@@ -232,7 +232,7 @@ i3-msg restart
 | :--- | :--- |
 | `Mod + Enter` | Open Alacritty terminal (Tiled) |
 | `Mod + Shift + Enter` | Open Alacritty terminal (Floating, centered) |
-| `Mod + d` / `Ctrl + Space` | Open Rofi Application Launcher |
+| `Mod + d` | Open Rofi Application Launcher |
 | `Mod + Shift + d` | Open `dmenu` Launcher (Nord styled) |
 | `Mod + Tab` | Open Rofi Window Switcher |
 | `Mod + .` (`period`) | Open Rofi Emoji Picker |

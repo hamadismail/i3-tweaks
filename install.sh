@@ -533,7 +533,7 @@ finalize_setup() {
     echo -e "${GREEN}└──────────────────────────────────────────────────────────────────────┘${RESET}"
     echo -e "  ${BOLD}Quick Tips:${RESET}"
     echo -e "  • Press ${CYAN}Mod + Enter${RESET} to launch Alacritty terminal (${CYAN}Mod + Shift + Enter${RESET} for floating)."
-    echo -e "  • Press ${CYAN}Mod + d${RESET} or ${CYAN}Ctrl + Space${RESET} to open the Rofi Application Launcher."
+    echo -e "  • Press ${CYAN}Mod + d${RESET} to open the Rofi Application Launcher."
     echo -e "  • Press ${CYAN}Mod + c${RESET} to switch Polybar/Rofi themes, or ${CYAN}Mod + Shift + e${RESET} for Powermenu."
     echo -e "  • Press ${CYAN}Mod + Shift + r${RESET} anytime inside i3 to restart i3 in-place."
     if [[ -d "$BACKUP_DIR" ]]; then
