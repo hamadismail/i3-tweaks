@@ -1,10 +1,14 @@
-/* colors */
+/*
+ * Author  : Hamad Ismail
+ * Mail    : hamad.ismail.gub@gmail.com
+ * Github  : @hamadismail
+ */
 
 * {
   al:   #00000000;
-  bg:   #2E3440BF;
-  bga:  #2E3440FF;
-  fg:   #D8DEE9FF;
-  ac:   #BF616AFF;
-  se:   #BF616A1A;
+  bg:   #2E3440E6;
+  bga:  #3B4252FF;
+  fg:   #ECEFF4FF;
+  ac:   #88C0D0FF;
+  se:   #88C0D026;
 }

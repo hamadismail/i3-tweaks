@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 
-## Author  :
-## Mail    :
-## Github  :
-## Twitter :
+## Author  : Hamad Ismail
+## Mail    : hamad.ismail.gub@gmail.com
+## Github  : @hamadismail
+## Twitter : @hamadismail
 
-dir="~/.config/polybar/scripts/rofi"
+dir="$HOME/.config/polybar/scripts/rofi"
 uptime=$(uptime -p | sed -e 's/up //g')
 
 rofi_command="rofi -no-config -theme $dir/powermenu.rasi"
@@ -20,11 +20,11 @@ logout=" Logout"
 # Confirmation
 confirm_exit() {
 	rofi -dmenu\
-        -no-config\
+		-no-config\
 		-i\
 		-no-fixed-num-lines\
 		-p "Are You Sure? : "\
-		-theme $dir/confirm.rasi
+		-theme "$dir/confirm.rasi"
 }
 
 # Message
@@ -43,9 +43,9 @@ case $chosen in
 			systemctl poweroff
 		elif [[ $ans == "no" || $ans == "NO" || $ans == "n" || $ans == "N" ]]; then
 			exit 0
-        else
+		else
 			msg
-        fi
+		fi
         ;;
     $reboot)
 		ans=$(confirm_exit &)
@@ -53,28 +53,29 @@ case $chosen in
 			systemctl reboot
 		elif [[ $ans == "no" || $ans == "NO" || $ans == "n" || $ans == "N" ]]; then
 			exit 0
-        else
+		else
 			msg
-        fi
+		fi
         ;;
     $lock)
-		if [[ -f /usr/bin/i3lock ]]; then
-			i3lock
-		elif [[ -f /usr/bin/betterlockscreen ]]; then
+		if [[ -f /usr/bin/betterlockscreen ]]; then
 			betterlockscreen -l
+		elif [[ -f /usr/bin/i3lock ]]; then
+			i3lock -c 2e3440
 		fi
         ;;
     $suspend)
 		ans=$(confirm_exit &)
 		if [[ $ans == "yes" || $ans == "YES" || $ans == "y" || $ans == "Y" ]]; then
-			mpc -q pause
-			amixer set Master mute
+			mpc -q pause 2>/dev/null
+			playerctl pause 2>/dev/null
+			pactl set-sink-mute @DEFAULT_SINK@ 1 2>/dev/null || amixer set Master mute 2>/dev/null
 			systemctl suspend
 		elif [[ $ans == "no" || $ans == "NO" || $ans == "n" || $ans == "N" ]]; then
 			exit 0
-        else
+		else
 			msg
-        fi
+		fi
         ;;
     $logout)
 		ans=$(confirm_exit &)
@@ -83,13 +84,13 @@ case $chosen in
 				openbox --exit
 			elif [[ "$DESKTOP_SESSION" == "bspwm" ]]; then
 				bspc quit
-			elif [[ "$DESKTOP_SESSION" == "i3" ]]; then
+			else
 				i3-msg exit
 			fi
 		elif [[ $ans == "no" || $ans == "NO" || $ans == "n" || $ans == "N" ]]; then
 			exit 0
-        else
+		else
 			msg
-        fi
+		fi
         ;;
 esac

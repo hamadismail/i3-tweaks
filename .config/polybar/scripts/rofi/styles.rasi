@@ -1,10 +1,8 @@
 /*
- *
- * Author  : Aditya Shakya
- * Mail    : adi1090x@gmail.com
- * Github  : @adi1090x
- * Twitter : @adi1090x
- *
+ * Author  : Hamad Ismail
+ * Mail    : hamad.ismail.gub@gmail.com
+ * Github  : @hamadismail
+ * Twitter : @hamadismail
  */
 
 configuration {
@@ -25,10 +23,10 @@ window {
     transparency:                   "real";
     background-color:               @bg;
     text-color:                     @fg;
-	border:							0px;
+	border:							2px;
 	border-color:					@ac;
-    border-radius:                  0px;
-	width:							300px;
+    border-radius:                  8px;
+	width:							320px;
     location:                       center;
     x-offset:                       0;
     y-offset:                       0;
@@ -56,7 +54,7 @@ entry {
     placeholder-color:              @fg;
     expand:                         true;
     horizontal-align:               0;
-    placeholder:                    "Search...";
+    placeholder:                    "Search style...";
     padding:                        0px 0px 0px 5px;
     blink:                          true;
 }
@@ -66,8 +64,8 @@ inputbar {
     background-color:               @bga;
     text-color:                     @fg;
     expand:                         false;
-	border:							0px 0px 0px 0px;
-    border-radius:                  0px;
+	border:							0px 0px 1px 0px;
+    border-radius:                  6px 6px 0px 0px;
 	border-color:					@ac;
     margin:                         0px;
     padding:                        12px;
@@ -75,10 +73,10 @@ inputbar {
 
 listview {
     background-color:               @al;
-    padding:                        0px;
+    padding:                        6px;
     columns:                        1;
-    lines:                          5;
-    spacing:                        0px;
+    lines:                          6;
+    spacing:                        4px;
     cycle:                          true;
     dynamic:                        true;
     layout:                         vertical;
@@ -87,7 +85,7 @@ listview {
 mainbox {
     background-color:               @al;
 	border:							0px;
-    border-radius:                  0px;
+    border-radius:                  8px;
 	border-color:					@ac;
     children:                       [ inputbar, listview ];
     spacing:                       	0px;
@@ -98,7 +96,7 @@ element {
     background-color:               @al;
     text-color:                     @fg;
     orientation:                    horizontal;
-    border-radius:                  0px;
+    border-radius:                  6px;
     padding:                        8px 8px 8px -15px;
 }
 
@@ -121,7 +119,7 @@ element-text {
 element selected {
     background-color:               @se;
     text-color:                     @fg;
-	border:							0px 0px 0px 2px;
-    border-radius:                  0px;
+	border:							0px 0px 0px 3px;
+    border-radius:                  6px;
     border-color:                  	@ac;
 }
