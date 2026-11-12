@@ -83,7 +83,8 @@ i3-tweaks/
 │   └── share/systemd/bootctl/arch.conf
 ├── Pictures/Wallpapers/    # Default desktop wallpapers
 ├── .bashrc                 # Bash shell configuration & IBus environment variables
-└── .zshrc                  # Zsh + Oh My Zsh + Oh My Posh configuration
+├── .zshrc                  # Zsh + Oh My Zsh + Oh My Posh configuration
+└── install.sh              # Interactive multi-distro automated setup & installer script
 ```
 
 ---
@@ -133,7 +134,24 @@ yay -S --needed \
 
 ## 🚀 Installation & Setup Guide
 
-### Step 1: Clone the Repository
+### Option A: Automated Interactive Setup (Recommended — All Popular Distros)
+
+The included [`install.sh`](install.sh) script automatically detects your Linux distribution (**Arch / Manjaro / EndeavourOS**, **Ubuntu / Debian / Linux Mint / Pop!_OS**, **Fedora / RHEL**, **openSUSE**, **Void Linux**), installs the required packages, backs up your existing dotfiles, sets up fonts/themes/configs, and prompts you before making system-level changes:
+
+```bash
+git clone https://github.com/hamadismail/i3-tweaks.git
+cd i3-tweaks
+chmod +x install.sh
+./install.sh
+```
+
+> **Tip:** Run `./install.sh --yes` (or `-y`) to accept all default recommended prompts non-interactively.
+
+---
+
+### Option B: Manual Step-by-Step Installation
+
+#### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/hamadismail/i3-tweaks.git
