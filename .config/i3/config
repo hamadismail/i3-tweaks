@@ -324,7 +324,9 @@ bindsym $mod+w layout tabbed
 bindsym $mod+e layout toggle split
 
 # Toggle tiling / floating & sticky
-bindsym $mod+Shift+space floating toggle
+# (Supports both Mod+Shift+Space and Mod+Shift+f)
+bindsym $mod+Shift+space floating toggle, move position center
+bindsym $mod+Shift+f floating toggle, move position center
 bindsym $mod+space focus mode_toggle
 bindsym $mod+Shift+s sticky toggle
 

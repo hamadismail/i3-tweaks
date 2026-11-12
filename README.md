@@ -263,7 +263,7 @@ i3-msg restart
 | `Mod + s` | Stacking layout |
 | `Mod + w` | Tabbed layout |
 | `Mod + e` | Toggle split layout |
-| `Mod + Shift + Space` | Toggle floating / tiling for active window |
+| `Mod + Shift + Space` / `Mod + Shift + f` | Toggle floating / tiling for active window (and center) |
 | `Mod + Space` | Switch focus between tiling and floating layers |
 | `Mod + Shift + s` | Toggle sticky window (visible on all workspaces) |
 | `Mod + Shift + -` (`minus`) | Move active window to Scratchpad |
