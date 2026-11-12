@@ -34,7 +34,7 @@ A complete, cohesive, and ergonomic **i3 Window Manager** configuration crafted 
 
 - **Unified Nordic Dark Aesthetic**: Consistent Nord + Frost color scheme across `i3`, `Polybar`, `Rofi`, `Alacritty`, `Conky`, `GTK-3.0`, and `LightDM`.
 - **Ergonomic Vim & Arrow Navigation**: Seamless window focus, movement, and resizing using both Vim keys (`Mod + h/j/k/l`) and arrow keys.
-- **Dual Polybar Layout**: Top and bottom status bars with powerline glyphs, workspace icons, live network speeds, media player (`mpd`) controls, CPU/RAM/disk usage, temperature, audio, system tray, and interactive theme/color switchers.
+- **Dual Polybar Layout**: Top and bottom status bars with powerline glyphs, workspace icons, live network speeds, universal media playback indicator & controls (YouTube, Chrome, Firefox, VLC, Spotify, mpv, or any active audio stream), CPU/RAM/disk usage, temperature, audio, system tray, and interactive theme/color switchers.
 - **Custom Rofi Applets**: Dedicated Rofi menus for application launching, window switching, emoji picking, color/theme switching, and session power management.
 - **Modern Compositing (`Picom`)**: GLX backend with `dual_kawase` background blur, rounded corners (`8px`), soft shadows, and smooth window fade transitions.
 - **Smart Window Rules**: Automatic floating and centering for dialogs, file pickers, media players (`mpv`, `feh`), audio mixer (`pavucontrol`), and a dedicated floating terminal mode (`Mod + Shift + Enter`).
