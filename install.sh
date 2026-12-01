@@ -119,7 +119,7 @@ PKGS_DEBIAN=(
     waybar sway-notification-center swayosd
     rofi rofimoji wtype
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils libgtk-3-bin
-    policykit-1-gnome gnome-keyring dex
+    mate-polkit policykit-1-gnome gnome-keyring dex
     # capture & clipboard
     grim slurp swappy wf-recorder wl-clipboard cliphist hyprpicker imagemagick
     # hardware & media
@@ -141,7 +141,7 @@ PKGS_ARCH=(
     waybar swaync swayosd
     rofi rofimoji wtype
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils gtk3
-    polkit-gnome gnome-keyring dex
+    mate-polkit polkit-gnome gnome-keyring dex
     grim slurp swappy wf-recorder wl-clipboard cliphist hyprpicker imagemagick
     pipewire pipewire-pulse wireplumber pavucontrol
     brightnessctl playerctl wlsunset autotiling
@@ -160,7 +160,7 @@ PKGS_FEDORA=(
     waybar SwayNotificationCenter swayosd
     rofi-wayland rofimoji wtype
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils gtk3
-    polkit-gnome gnome-keyring dex-autostart
+    mate-polkit polkit-gnome gnome-keyring dex-autostart
     grim slurp swappy wf-recorder wl-clipboard cliphist ImageMagick
     pipewire pipewire-pulseaudio wireplumber pavucontrol
     brightnessctl playerctl wlsunset autotiling
@@ -462,6 +462,17 @@ setup_services() {
     # which its udev rule grants to the "video" group.
     if compgen -G "/sys/class/backlight/*" >/dev/null && ! id -nG "$USER" | grep -qw video; then
         run sudo usermod -aG video "$USER" && ok "Added $USER to the video group (brightness keys; log out and back in)"
+    fi
+
+    # Timezone sanity: the clock follows /etc/localtime. If the old Debian
+    # /etc/timezone record disagrees, someone changed one without the other.
+    local tz_link tz_file
+    tz_link="$(readlink -f /etc/localtime 2>/dev/null | sed 's#.*/zoneinfo/##')"
+    tz_file="$(cat /etc/timezone 2>/dev/null)"
+    info "Timezone: ${tz_link:-unknown} (change anytime: Super + Ctrl + t, or middle-click the clock)"
+    if [[ -n "$tz_file" && -n "$tz_link" && "$tz_file" != "$tz_link" ]]; then
+        warn "/etc/localtime says $tz_link but /etc/timezone says $tz_file."
+        warn "Fix with: sudo timedatectl set-timezone <Region/City>   (e.g. $tz_file)"
     fi
 
     command -v systemctl >/dev/null 2>&1 || return

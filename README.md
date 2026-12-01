@@ -235,6 +235,7 @@ cp ~/.config/sway/extras/swayfx.conf ~/.config/sway/config.d/90-swayfx.conf
 | `Super + Ctrl + Esc` | btop |
 | `Super + Shift + w` / `Super + Ctrl + w` | Wallpaper picker / random wallpaper |
 | `Super + o` | Display menu: scale (HiDPI) and resolution, saved per machine |
+| `Super + Ctrl + t` | Timezone menu: search any city, or auto-detect from your location |
 
 ### Windows & layout
 
@@ -300,7 +301,7 @@ cp ~/.config/sway/extras/swayfx.conf ~/.config/sway/config.d/90-swayfx.conf
 | Where | Left | Right | Middle | Scroll |
 | :-- | :-- | :-- | :-- | :-- |
 | Logo | launcher | cheatsheet | | |
-| Clock | date format | calendar mode | | months |
+| Clock | date format | calendar mode | timezone menu | months |
 | Media | play/pause | next | previous | next / previous |
 | CPU / RAM | btop | | | |
 | Network | toggle speed ↔ SSID | nmtui | | |
@@ -356,6 +357,7 @@ cp ~/.config/sway/extras/swayfx.conf ~/.config/sway/config.d/90-swayfx.conf
 | I want to… | Edit |
 | :-- | :-- |
 | Change apps (terminal, browser, editor) | `sway/config.d/00-variables.conf` (browser follows `xdg-settings` by default) |
+| Change the timezone | `Super + Ctrl + t` or middle-click the clock. It's system-wide and asks for your password once (no terminal needed) |
 | Make everything bigger/smaller (HiDPI) | `Super + o` → pick a scale (1.25 or 1.5 suit most laptops). It's saved to `99-local.conf` |
 | Change keyboard layout, touchpad, monitors | `sway/config.d/20-input-output.conf` (`swaymsg -t get_outputs`, or use `wdisplays`) |
 | Machine-only overrides | create `sway/config.d/99-local.conf` (git-ignored) |

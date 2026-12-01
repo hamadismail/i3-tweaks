@@ -119,6 +119,7 @@
         "today":    "<span background='#ff2a4f' color='#0b0b0e'><b>{}</b></span>"
       }
     },
+    "on-click-middle": "~/.config/sway/scripts/timezone.sh",
     "actions": {
       "on-click-right": "mode",
       "on-scroll-up": "shift_up",
