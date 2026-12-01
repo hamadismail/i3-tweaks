@@ -1,0 +1,302 @@
+// ┌──────────────────────────────────────────────────────────────────────────┐
+// │  Waybar · "Crimson"                                                      │
+// │  Author : Hamad Ismail (@hamadismail)                                    │
+// │  Docs   : https://github.com/Alexays/Waybar/wiki                         │
+// │  Icons are Nerd Font glyphs (Private Use Area). If you see boxes, the    │
+// │  font is missing: fc-list | grep -i "Iosevka Nerd"                       │
+// └──────────────────────────────────────────────────────────────────────────┘
+{
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "margin-top": 6,
+  "margin-left": 8,
+  "margin-right": 8,
+  "spacing": 4,
+  "reload_style_on_change": true,
+
+  "modules-left": [
+    "custom/logo",
+    "sway/workspaces",
+    "sway/mode",
+    "sway/scratchpad",
+    "sway/window"
+  ],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "custom/media",
+    "custom/recorder",
+    "group/hardware",
+    "network",
+    "pulseaudio",
+    "backlight",
+    "battery",
+    "custom/updates",
+    "group/toggles",
+    "tray",
+    "custom/notification",
+    "custom/power"
+  ],
+
+  // ─── Left ────────────────────────────────────────────────────────────────
+  "custom/logo": {
+    "format": "",
+    "tooltip-format": "launcher  ·  right-click: keybindings",
+    "on-click": "~/.config/sway/scripts/launcher.sh",
+    "on-click-right": "~/.config/sway/scripts/keybinds.sh"
+  },
+
+  "sway/workspaces": {
+    "disable-scroll": false,
+    "all-outputs": false,
+    "format": "{icon}",
+    "format-icons": {
+      "1": "",
+      "2": "",
+      "3": "",
+      "4": "",
+      "5": "",
+      "6": "",
+      "7": "",
+      "8": "",
+      "9": "",
+      "10": "",
+      "urgent": "",
+      "default": ""
+    },
+    "persistent-workspaces": {
+      "1": [], "2": [], "3": [], "4": [], "5": []
+    }
+  },
+
+  "sway/mode": {
+    "format": " {}",
+    "tooltip": false
+  },
+
+  "sway/scratchpad": {
+    "format": "{icon} {count}",
+    "show-empty": false,
+    "format-icons": ["", ""],
+    "tooltip": true,
+    "tooltip-format": "{app}: {title}",
+    "on-click": "swaymsg scratchpad show"
+  },
+
+  "sway/window": {
+    "format": "{title}",
+    "max-length": 48,
+    "icon": false,
+    "rewrite": {
+      "(.*) [-—] Google Chrome": "  $1",
+      "(.*) [-—] Chromium": "  $1",
+      "(.*) [-—] Mozilla Firefox": "  $1",
+      "(.*) [-—] Visual Studio Code": "  $1",
+      "(.*) [-—] Zed": "  $1",
+      "n?vim (.*)": "  $1",
+      "(.*) [-—] Thunar": "  $1",
+      "(.*)@(.*):(.*)": "  $3",
+      "Alacritty|foot|footclient": "  terminal"
+    }
+  },
+
+  // ─── Center ──────────────────────────────────────────────────────────────
+  "clock": {
+    "interval": 1,
+    "format": "{:%H:%M:%S}",
+    "format-alt": "{:%a %d %b %Y  ·  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "left",
+      "on-scroll": 1,
+      "format": {
+        "months":   "<span color='#ff2a4f'><b>{}</b></span>",
+        "days":     "<span color='#e8e2e4'>{}</span>",
+        "weeks":    "<span color='#5c4f55'>W{}</span>",
+        "weekdays": "<span color='#ff6b35'><b>{}</b></span>",
+        "today":    "<span background='#ff2a4f' color='#0b0b0e'><b>{}</b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
+  },
+
+  // ─── Right ───────────────────────────────────────────────────────────────
+  "custom/media": {
+    "exec": "~/.config/waybar/scripts/media.sh",
+    "return-type": "json",
+    "interval": 2,
+    "max-length": 42,
+    "escape": true,
+    "on-click": "~/.config/waybar/scripts/media.sh toggle",
+    "on-click-right": "~/.config/waybar/scripts/media.sh next",
+    "on-click-middle": "~/.config/waybar/scripts/media.sh prev",
+    "on-scroll-up": "~/.config/waybar/scripts/media.sh next",
+    "on-scroll-down": "~/.config/waybar/scripts/media.sh prev"
+  },
+
+  "custom/recorder": {
+    "exec": "~/.config/sway/scripts/record.sh status",
+    "return-type": "json",
+    "interval": 1,
+    "signal": 8,
+    "on-click": "~/.config/sway/scripts/record.sh area"
+  },
+
+  "group/hardware": {
+    "orientation": "horizontal",
+    "modules": ["cpu", "memory", "temperature", "disk"]
+  },
+
+  "cpu": {
+    "interval": 3,
+    "format": "<span color='#ff2a4f'></span> {usage:2}%",
+    "tooltip-format": "CPU {usage}%  ·  load {load}",
+    "states": { "warning": 70, "critical": 90 },
+    "on-click": "~/.config/sway/scripts/term.sh --float btop"
+  },
+
+  "memory": {
+    "interval": 5,
+    "format": "<span color='#ff2a4f'></span> {percentage:2}%",
+    "tooltip-format": "RAM {used:0.1f} / {total:0.1f} GiB\nSwap {swapUsed:0.1f} / {swapTotal:0.1f} GiB",
+    "states": { "warning": 75, "critical": 90 },
+    "on-click": "~/.config/sway/scripts/term.sh --float btop"
+  },
+
+  "temperature": {
+    "interval": 5,
+    "critical-threshold": 85,
+    "format": "<span color='#ff2a4f'></span> {temperatureC}°",
+    "format-critical": " {temperatureC}°",
+    "tooltip-format": "CPU {temperatureC}°C"
+  },
+
+  "disk": {
+    "interval": 60,
+    "path": "/",
+    "format": "<span color='#ff2a4f'></span> {percentage_used}%",
+    "tooltip-format": "{path}: {used} / {total} ({free} free)",
+    "states": { "warning": 80, "critical": 92 }
+  },
+
+  "network": {
+    "interval": 2,
+    "format-wifi": "<span color='#ff2a4f'></span> <span color='#5c4f55'>▼</span>{bandwidthDownBytes} <span color='#5c4f55'>▲</span>{bandwidthUpBytes}",
+    "format-ethernet": "<span color='#ff2a4f'></span> <span color='#5c4f55'>▼</span>{bandwidthDownBytes} <span color='#5c4f55'>▲</span>{bandwidthUpBytes}",
+    "format-linked": "<span color='#ff6b35'></span> no ip",
+    "format-disconnected": "<span color='#ff6b35'></span> offline",
+    "format-alt": "<span color='#ff2a4f'></span> {essid} {signalStrength}%",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname}  {ipaddr}/{cidr}\n▼ {bandwidthDownBits}  ▲ {bandwidthUpBits}",
+    "tooltip-format-ethernet": "{ifname}  {ipaddr}/{cidr}\n▼ {bandwidthDownBits}  ▲ {bandwidthUpBits}",
+    "tooltip-format-disconnected": "Disconnected",
+    "on-click-right": "~/.config/sway/scripts/term.sh --float nmtui"
+  },
+
+  "pulseaudio": {
+    "scroll-step": 5,
+    "max-volume": 150,
+    "format": "<span color='#ff2a4f'>{icon}</span> {volume}% {format_source}",
+    "format-bluetooth": "<span color='#ff2a4f'>{icon}</span> {volume}% {format_source}",
+    "format-muted": "<span color='#ff6b35'></span> mute {format_source}",
+    "format-source": "",
+    "format-source-muted": "<span color='#ff6b35'></span>",
+    "format-icons": {
+      "headphone": "",
+      "headset": "",
+      "default": ["", "", ""]
+    },
+    "tooltip-format": "{desc}  ·  {volume}%",
+    "on-click": "pavucontrol",
+    "on-click-right": "~/.config/sway/scripts/volume.sh mute",
+    "on-click-middle": "~/.config/sway/scripts/volume.sh mic",
+    "on-scroll-up": "~/.config/sway/scripts/volume.sh up",
+    "on-scroll-down": "~/.config/sway/scripts/volume.sh down"
+  },
+
+  "backlight": {
+    "format": "<span color='#ff2a4f'>{icon}</span> {percent}%",
+    "format-icons": ["", ""],
+    "tooltip-format": "Brightness {percent}%",
+    "on-scroll-up": "~/.config/sway/scripts/brightness.sh up",
+    "on-scroll-down": "~/.config/sway/scripts/brightness.sh down"
+  },
+
+  "battery": {
+    "interval": 30,
+    "states": { "warning": 30, "critical": 15 },
+    "format": "<span color='#ff2a4f'>{icon}</span> {capacity}%",
+    "format-charging": "<span color='#7bd88f'></span> {capacity}%",
+    "format-plugged": "<span color='#7bd88f'></span> {capacity}%",
+    "format-full": "<span color='#7bd88f'></span> full",
+    "format-icons": ["", "", "", "", ""],
+    "tooltip-format": "{timeTo}  ·  {power:.1f} W"
+  },
+
+  "custom/updates": {
+    "exec": "~/.config/waybar/scripts/updates.sh",
+    "return-type": "json",
+    "interval": 3600,
+    "signal": 10,
+    "on-click": "~/.config/sway/scripts/term.sh --float ~/.config/waybar/scripts/updates.sh run"
+  },
+
+  "group/toggles": {
+    "orientation": "horizontal",
+    "modules": ["custom/nightlight", "idle_inhibitor"]
+  },
+
+  "custom/nightlight": {
+    "exec": "~/.config/sway/scripts/nightlight.sh status",
+    "return-type": "json",
+    "interval": 30,
+    "signal": 9,
+    "on-click": "~/.config/sway/scripts/nightlight.sh toggle"
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": { "activated": "", "deactivated": "" },
+    "tooltip-format-activated": "Caffeine ON: screen stays awake",
+    "tooltip-format-deactivated": "Caffeine off"
+  },
+
+  "tray": {
+    "icon-size": 15,
+    "spacing": 8,
+    "show-passive-items": true
+  },
+
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "<span foreground='#ff2a4f'><sup>●</sup></span>",
+      "none": "",
+      "dnd-notification": "<span foreground='#ff2a4f'><sup>●</sup></span>",
+      "dnd-none": "",
+      "inhibited-notification": "<span foreground='#ff2a4f'><sup>●</sup></span>",
+      "inhibited-none": "",
+      "dnd-inhibited-notification": "<span foreground='#ff2a4f'><sup>●</sup></span>",
+      "dnd-inhibited-none": ""
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+
+  "custom/power": {
+    "format": "",
+    "tooltip-format": "power menu",
+    "on-click": "~/.config/sway/scripts/powermenu.sh",
+    "on-click-right": "~/.config/sway/scripts/lock.sh"
+  }
+}

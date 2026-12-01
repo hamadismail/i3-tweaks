@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Sway (Crimson)
+Comment=Sway tiling Wayland compositor with the Crimson setup
+Exec=/usr/local/bin/sway-run
+Type=Application
+DesktopNames=sway

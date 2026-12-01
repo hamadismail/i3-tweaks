@@ -1,0 +1,19 @@
+/* Crimson · yes/no confirmation */
+
+@import "powermenu.rasi"
+
+window {
+    width: 340px;
+}
+
+listview {
+    columns: 2;
+}
+
+element {
+    padding: 16px 0;
+}
+
+element-text {
+    font: "Iosevka Nerd Font 20";
+}

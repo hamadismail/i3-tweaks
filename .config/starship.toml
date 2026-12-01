@@ -1,0 +1,167 @@
+#  Starship prompt · "Crimson"
+#
+#  ┌─[ user@host ]─[ ~/dir ]─[  main ✗ ]─[ node 22 ]──────────────── 3s · 14:02
+#  └─❯
+#
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline     = true
+command_timeout = 800
+palette         = "crimson"
+
+format = """
+[┌─](crimson_dim)\
+$username$hostname\
+$directory\
+$git_branch$git_state$git_status\
+$python$nodejs$bun$deno$rust$golang$java$c$lua$php$docker_context$kubernetes\
+$fill\
+$cmd_duration$status$jobs$time
+[└─](crimson_dim)$character"""
+
+[palettes.crimson]
+crimson     = "#ff2a4f"
+crimson_dim = "#6e0a1b"
+ember       = "#ff6b35"
+amber       = "#ffb347"
+bone        = "#e8e2e4"
+ash         = "#8b7d83"
+smoke       = "#5c4f55"
+mint        = "#7bd88f"
+
+[fill]
+symbol = "─"
+style  = "crimson_dim"
+
+[character]
+success_symbol = "[❯](bold crimson)"
+error_symbol   = "[❯](bold ember)"
+vimcmd_symbol  = "[❮](bold amber)"
+
+[username]
+show_always = true
+style_user  = "bold bone"
+style_root  = "bold ember"
+format      = "[\\[ ](crimson_dim)[$user]($style)"
+
+[hostname]
+ssh_only   = false
+style      = "bold crimson"
+ssh_symbol = " "
+format     = "[@](smoke)[$ssh_symbol$hostname]($style)[ \\]](crimson_dim)[─](crimson_dim)"
+
+[directory]
+style             = "bold bone"
+read_only         = " "
+read_only_style   = "ember"
+truncation_length = 4
+truncation_symbol = "…/"
+home_symbol       = "~"
+format            = "[\\[ ](crimson_dim)[$path]($style)[$read_only]($read_only_style)[ \\]](crimson_dim)"
+
+[git_branch]
+symbol = " "
+style  = "bold crimson"
+format = "[─\\[ ](crimson_dim)[$symbol$branch(:$remote_branch)]($style)"
+
+[git_state]
+style  = "bold amber"
+format = " [$state( $progress_current/$progress_total)]($style)"
+
+[git_status]
+style      = "ember"
+format     = "( [$all_status$ahead_behind]($style))[ \\]](crimson_dim)"
+conflicted = "≠"
+ahead      = "⇡${count}"
+behind     = "⇣${count}"
+diverged   = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked  = "?"
+stashed    = "≡"
+modified   = "!"
+staged     = "+"
+renamed    = "»"
+deleted    = "✗"
+
+[cmd_duration]
+min_time = 2_000
+style    = "amber"
+format   = "[ $duration ]($style)"
+
+[status]
+disabled = false
+symbol   = "✗ "
+style    = "bold ember"
+format   = "[ $symbol$status ]($style)"
+
+[jobs]
+symbol = "⚙ "
+style  = "amber"
+format = "[ $symbol$number ]($style)"
+
+[time]
+disabled    = false
+time_format = "%H:%M"
+style       = "smoke"
+format      = "[ $time]($style)"
+
+# ── languages: shown only inside matching projects ─────────────────────────
+[nodejs]
+symbol = " "
+style  = "crimson"
+format = "[─\\[ ](crimson_dim)[$symbol($version)]($style)[ \\]](crimson_dim)"
+
+[bun]
+symbol = "bun "
+style  = "crimson"
+format = "[─\\[ ](crimson_dim)[$symbol($version)]($style)[ \\]](crimson_dim)"
+
+[deno]
+symbol = "deno "
+style  = "crimson"
+format = "[─\\[ ](crimson_dim)[$symbol($version)]($style)[ \\]](crimson_dim)"
+
+[python]
+symbol = " "
+style  = "crimson"
+format = "[─\\[ ](crimson_dim)[$symbol$pyenv_prefix($version)( \\($virtualenv\\))]($style)[ \\]](crimson_dim)"
+
+[rust]
+symbol = " "
+style  = "crimson"
+format = "[─\\[ ](crimson_dim)[$symbol($version)]($style)[ \\]](crimson_dim)"
+
+[golang]
+symbol = " "
+style  = "crimson"
+format = "[─\\[ ](crimson_dim)[$symbol($version)]($style)[ \\]](crimson_dim)"
+
+[java]
+symbol = " "
+style  = "crimson"
+format = "[─\\[ ](crimson_dim)[$symbol($version)]($style)[ \\]](crimson_dim)"
+
+[c]
+symbol = " "
+style  = "crimson"
+format = "[─\\[ ](crimson_dim)[$symbol($version)]($style)[ \\]](crimson_dim)"
+
+[lua]
+symbol = " "
+style  = "crimson"
+format = "[─\\[ ](crimson_dim)[$symbol($version)]($style)[ \\]](crimson_dim)"
+
+[php]
+symbol = " "
+style  = "crimson"
+format = "[─\\[ ](crimson_dim)[$symbol($version)]($style)[ \\]](crimson_dim)"
+
+[docker_context]
+symbol = " "
+style  = "crimson"
+format = "[─\\[ ](crimson_dim)[$symbol$context]($style)[ \\]](crimson_dim)"
+
+[kubernetes]
+disabled = false
+symbol   = "☸ "
+style    = "crimson"
+format   = "[─\\[ ](crimson_dim)[$symbol$context( \\($namespace\\))]($style)[ \\]](crimson_dim)"

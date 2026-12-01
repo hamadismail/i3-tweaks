@@ -1,0 +1,11 @@
+# swayidle · started by sway with `swayidle -w`
+#   5 min  → lock
+#  10 min  → screens off (back on at any input)
+#  sleep   → lock first, so the machine wakes up locked
+# Toggle "caffeine" from the waybar eye icon to pause all of this.
+
+timeout 300 '~/.config/sway/scripts/lock.sh'
+timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"'
+before-sleep '~/.config/sway/scripts/lock.sh'
+lock '~/.config/sway/scripts/lock.sh'
+after-resume 'swaymsg "output * power on"'

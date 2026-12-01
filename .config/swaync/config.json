@@ -1,0 +1,88 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "layer-shell": true,
+  "cssPriority": "user",
+
+  "control-center-margin-top": 8,
+  "control-center-margin-bottom": 8,
+  "control-center-margin-right": 8,
+  "control-center-margin-left": 0,
+  "control-center-width": 420,
+  "control-center-height": 760,
+  "fit-to-screen": true,
+
+  "notification-window-width": 400,
+  "notification-icon-size": 48,
+  "notification-body-image-height": 120,
+  "notification-body-image-width": 200,
+  "notification-2fa-action": true,
+  "notification-inline-replies": true,
+
+  "timeout": 6,
+  "timeout-low": 3,
+  "timeout-critical": 0,
+  "transition-time": 180,
+  "keyboard-shortcuts": true,
+  "image-visibility": "when-available",
+  "hide-on-clear": true,
+  "hide-on-action": true,
+  "script-fail-notify": true,
+
+  "notification-visibility": {
+    "osd": {
+      "app-name": "crimson-osd",
+      "state": "transient",
+      "override-urgency": "low"
+    }
+  },
+
+  "widgets": [
+    "title",
+    "dnd",
+    "buttons-grid",
+    "mpris",
+    "volume",
+    "backlight",
+    "notifications"
+  ],
+
+  "widget-config": {
+    "title": {
+      "text": "// notifications",
+      "clear-all-button": true,
+      "button-text": "clear"
+    },
+    "dnd": {
+      "text": "do not disturb"
+    },
+    "mpris": {
+      "image-size": 64,
+      "image-radius": 6
+    },
+    "volume": {
+      "label": "",
+      "show-per-app": true,
+      "show-per-app-label": true
+    },
+    "backlight": {
+      "label": ""
+    },
+    "buttons-grid": {
+      "actions": [
+        { "label": "", "tooltip": "Wi-Fi settings",  "command": "nm-connection-editor" },
+        { "label": "", "tooltip": "Bluetooth",       "command": "blueman-manager" },
+        { "label": "", "tooltip": "Audio mixer",     "command": "pavucontrol" },
+        { "label": "", "tooltip": "Night light",     "command": "sh -c '~/.config/sway/scripts/nightlight.sh toggle'" },
+        { "label": "", "tooltip": "Screenshot area", "command": "sh -c 'swaync-client -cp; sleep 0.4; ~/.config/sway/scripts/screenshot.sh area'" },
+        { "label": "", "tooltip": "Record area",     "command": "sh -c 'swaync-client -cp; sleep 0.4; ~/.config/sway/scripts/record.sh area'" },
+        { "label": "", "tooltip": "Color picker",    "command": "sh -c 'swaync-client -cp; sleep 0.4; ~/.config/sway/scripts/colorpicker.sh'" },
+        { "label": "", "tooltip": "Lock",            "command": "sh -c 'swaync-client -cp; ~/.config/sway/scripts/lock.sh'" },
+        { "label": "", "tooltip": "Power menu",      "command": "sh -c 'swaync-client -cp; ~/.config/sway/scripts/powermenu.sh'" }
+      ]
+    }
+  }
+}

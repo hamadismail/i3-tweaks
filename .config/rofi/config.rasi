@@ -1,32 +1,38 @@
-/*
- * Rofi Global Configuration
- * Author  : Hamad Ismail (@hamadismail)
- * Mail    : hamad.ismail.gub@gmail.com
- */
+/* ┌────────────────────────────────────────────────────────────────────────┐
+   │  Rofi 2.x (native Wayland) · "Crimson"                                 │
+   │  Author : Hamad Ismail (@hamadismail)                                  │
+   └────────────────────────────────────────────────────────────────────────┘ */
 
 configuration {
-    modi:           "drun,run,window,ssh";
-    font:           "Iosevka Nerd Font Medium 11";
-    line-margin:    10;
+    modi:                   "drun,run,filebrowser";
+    show-icons:             true;
+    icon-theme:             "Papirus-Dark";
+    terminal:               "foot";
+    font:                   "Iosevka Nerd Font SemiBold 12";
 
-    display-ssh:    "  SSH";
-    display-run:    "  Run";
-    display-drun:   "  Apps";
-    display-window: "  Windows";
-    display-combi:  "  All";
-    show-icons:     true;
-    icon-theme:     "Papirus";
-    drun-display-format: "{name}";
-    hide-scrollbar: true;
+    drun-display-format:    "{name}";
+    display-drun:           "apps";
+    display-run:            "run";
+    display-filebrowser:    "files";
+    display-window:         "windows";
+
+    matching:               "fuzzy";
+    sort:                   true;
+    sorting-method:         "fzf";
+    case-sensitive:         false;
+    cycle:                  true;
+    hover-select:           true;
+    me-select-entry:        "MouseSecondary";
+    me-accept-entry:        "MousePrimary";
+    steal-focus:            true;
+
+    kb-cancel:              "Escape,Control+g,Control+bracketleft";
+    kb-row-up:              "Up,Control+k,Control+p";
+    kb-row-down:            "Down,Control+j,Control+n";
+    kb-remove-to-eol:       "";
+    kb-accept-entry:        "Return,KP_Enter";
+    kb-mode-next:           "Control+Tab";
+    kb-mode-previous:       "Control+ISO_Left_Tab";
 }
 
-@theme "~/.config/rofi/nord.rasi"
-
-listview {
-    lines: 7;
-    columns: 2;
-}
-
-window {
-    width: 42%;
-}
+@theme "~/.config/rofi/themes/crimson.rasi"

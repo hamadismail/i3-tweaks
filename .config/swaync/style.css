@@ -1,0 +1,214 @@
+/* ┌────────────────────────────────────────────────────────────────────────┐
+   │  SwayNotificationCenter · "Crimson"                                    │
+   │  Reload live:  swaync-client --reload-css                              │
+   └────────────────────────────────────────────────────────────────────────┘ */
+
+@define-color bg       #0b0b0e;
+@define-color bg_alt   #111116;
+@define-color surface  #17171d;
+@define-color overlay  #1f1f27;
+@define-color border   #2b1218;
+@define-color muted    #5c4f55;
+@define-color subtle   #8b7d83;
+@define-color fg       #e8e2e4;
+@define-color red      #ff2a4f;
+@define-color red_dim  #c4122f;
+@define-color red_deep #6e0a1b;
+@define-color orange   #ff6b35;
+
+* {
+    font-family: "Iosevka Nerd Font", monospace;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ─── Popup notifications ─────────────────────────────────────────────── */
+.notification-row { outline: none; background: transparent; }
+.notification-row:focus,
+.notification-row:hover { background: transparent; }
+
+.notification-row .notification-background {
+    padding: 4px 8px;
+}
+
+.notification-row .notification-background .notification {
+    background: alpha(@bg, 0.95);
+    border: 1px solid @border;
+    border-left: 3px solid @red;
+    border-radius: 6px;
+    padding: 0;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+}
+
+.notification-row .notification-background .notification.low      { border-left-color: @muted; }
+.notification-row .notification-background .notification.critical {
+    border-color: @red;
+    border-left-color: @red;
+    background: alpha(@red_deep, 0.92);
+}
+
+.notification-content {
+    padding: 10px 12px;
+}
+
+.notification-default-action,
+.notification-action {
+    background: transparent;
+    border: none;
+    color: @fg;
+    border-radius: 6px;
+}
+.notification-default-action:hover { background: alpha(@red, 0.06); }
+
+.notification-action {
+    border-top: 1px solid @border;
+    border-radius: 0;
+    padding: 6px;
+    color: @subtle;
+}
+.notification-action:hover { color: @red; background: alpha(@red, 0.10); }
+
+.summary {
+    color: @fg;
+    font-weight: 800;
+    font-size: 13px;
+}
+.time {
+    color: @muted;
+    font-size: 11px;
+    margin-right: 22px;
+}
+.body {
+    color: @subtle;
+    font-size: 12px;
+}
+.app-icon, .image { border-radius: 4px; margin-right: 6px; }
+
+.close-button {
+    background: transparent;
+    color: @muted;
+    border-radius: 4px;
+    min-width: 20px;
+    min-height: 20px;
+    margin: 8px;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+.close-button:hover { color: @bg; background: @red; }
+
+/* progress bar (volume / brightness OSD fallback) */
+progressbar, progressbar trough { min-height: 5px; border-radius: 99px; }
+progressbar trough   { background: alpha(@red, 0.15); border: none; }
+progressbar progress { background: @red; border: none; min-height: 5px; border-radius: 99px; }
+
+.inline-reply-entry {
+    background: @surface;
+    color: @fg;
+    border: 1px solid @border;
+    border-radius: 4px;
+}
+.inline-reply-button {
+    background: @red;
+    color: @bg;
+    border-radius: 4px;
+}
+
+/* ─── Control center ──────────────────────────────────────────────────── */
+.control-center {
+    background: alpha(@bg, 0.96);
+    border: 1px solid alpha(@red, 0.40);
+    border-radius: 10px;
+    padding: 6px;
+    color: @fg;
+}
+
+.control-center .notification-row .notification-background .notification {
+    box-shadow: none;
+    background: @surface;
+}
+
+.control-center-list-placeholder { opacity: 0.45; color: @muted; }
+
+.widget-title {
+    color: @red;
+    font-size: 15px;
+    font-weight: 800;
+    margin: 8px 10px 4px;
+}
+.widget-title > button {
+    background: @surface;
+    color: @subtle;
+    border: 1px solid @border;
+    border-radius: 4px;
+    padding: 2px 10px;
+    box-shadow: none;
+}
+.widget-title > button:hover { background: @red; color: @bg; border-color: @red; }
+
+.widget-dnd {
+    color: @subtle;
+    margin: 4px 10px;
+}
+.widget-dnd > switch {
+    background: @surface;
+    border: 1px solid @border;
+    border-radius: 99px;
+}
+.widget-dnd > switch:checked { background: @red; border-color: @red; }
+.widget-dnd > switch slider  { background: @fg; border-radius: 99px; }
+
+.widget-buttons-grid {
+    margin: 6px 6px;
+    padding: 4px;
+    background: @bg_alt;
+    border: 1px solid @border;
+    border-radius: 8px;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button {
+    background: @surface;
+    color: @fg;
+    font-size: 16px;
+    border: 1px solid @border;
+    border-radius: 6px;
+    min-width: 44px;
+    min-height: 38px;
+    margin: 3px;
+    box-shadow: none;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+    background: alpha(@red, 0.15);
+    color: @red;
+    border-color: @red;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
+    background: @red;
+    color: @bg;
+}
+
+.widget-mpris {
+    margin: 6px;
+}
+.widget-mpris .widget-mpris-player {
+    background: @bg_alt;
+    border: 1px solid @border;
+    border-radius: 8px;
+    padding: 10px;
+}
+.widget-mpris .widget-mpris-title    { color: @fg; font-weight: 800; }
+.widget-mpris .widget-mpris-subtitle { color: @subtle; }
+.widget-mpris button { color: @fg; background: transparent; border-radius: 4px; }
+.widget-mpris button:hover { color: @red; background: alpha(@red, 0.10); }
+
+.widget-volume, .widget-backlight {
+    margin: 4px 6px;
+    padding: 6px 10px;
+    background: @bg_alt;
+    border: 1px solid @border;
+    border-radius: 8px;
+    color: @red;
+}
+
+scale trough       { background: alpha(@red, 0.15); border-radius: 99px; min-height: 5px; }
+scale highlight    { background: @red; border-radius: 99px; }
+scale slider       { background: @fg; border-radius: 99px; min-width: 12px; min-height: 12px; }

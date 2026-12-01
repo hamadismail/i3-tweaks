@@ -1,0 +1,69 @@
+# Crimson — neon red on near-black. Matches sway / waybar / rofi / btop.
+
+[colors.primary]
+background        = "#0b0b0e"
+foreground        = "#e8e2e4"
+dim_foreground    = "#8b7d83"
+bright_foreground = "#ffffff"
+
+[colors.cursor]
+text   = "#0b0b0e"
+cursor = "#ff2a4f"
+
+[colors.vi_mode_cursor]
+text   = "#0b0b0e"
+cursor = "#ffb347"
+
+[colors.selection]
+text       = "#ffffff"
+background = "#6e0a1b"
+
+[colors.search.matches]
+foreground = "#0b0b0e"
+background = "#ff6b35"
+
+[colors.search.focused_match]
+foreground = "#0b0b0e"
+background = "#ff2a4f"
+
+[colors.hints.start]
+foreground = "#0b0b0e"
+background = "#ffb347"
+
+[colors.hints.end]
+foreground = "#0b0b0e"
+background = "#ff2a4f"
+
+[colors.footer_bar]
+foreground = "#e8e2e4"
+background = "#17171d"
+
+[colors.normal]
+black   = "#17171d"
+red     = "#ff2a4f"
+green   = "#7bd88f"
+yellow  = "#ffb347"
+blue    = "#8c9eff"
+magenta = "#ff6ac1"
+cyan    = "#5ccfe6"
+white   = "#c8c0c3"
+
+[colors.bright]
+black   = "#5c4f55"
+red     = "#ff5c77"
+green   = "#a3e8b0"
+yellow  = "#ffd08a"
+blue    = "#b3c0ff"
+magenta = "#ff9ad8"
+cyan    = "#8be4f5"
+white   = "#ffffff"
+
+[colors.dim]
+black   = "#0b0b0e"
+red     = "#c4122f"
+green   = "#5aa86b"
+yellow  = "#c98a2e"
+blue    = "#6675c4"
+magenta = "#c24f93"
+cyan    = "#3f9fb3"
+white   = "#8b7d83"

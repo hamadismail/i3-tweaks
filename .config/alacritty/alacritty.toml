@@ -1,71 +1,42 @@
 # ┌────────────────────────────────────────────────────────────────────────────┐
-# │  Alacritty Terminal Configuration                                          │
-# │  Author  : Hamad Ismail (@hamadismail)                                     │
-# │  Mail    : hamad.ismail.gub@gmail.com                                      │
+# │  Alacritty · "Crimson"   (Wayland-native)                                  │
+# │  Author : Hamad Ismail (@hamadismail)                                      │
+# │  Other themes in ./themes — swap the import line to switch.                │
 # └────────────────────────────────────────────────────────────────────────────┘
 
 [general]
-import = [
-    "~/.config/alacritty/themes/nord.toml"
-]
+import = ["~/.config/alacritty/themes/crimson.toml"]
 live_config_reload = true
 
-# ==============================================================================
-# Window Settings
-# ==============================================================================
+[env]
+TERM = "xterm-256color"
+
 [window]
-decorations = "none"
-padding = { x = 14, y = 14 }
+decorations     = "None"
+padding         = { x = 14, y = 12 }
 dynamic_padding = true
-opacity = 0.94
-blur = true
-startup_mode = "Windowed"
-title = "Alacritty"
-dynamic_title = true
+opacity         = 0.93
+startup_mode    = "Windowed"
+title           = "Alacritty"
+dynamic_title   = true
 
-[window.class]
-instance = "Alacritty"
-general = "Alacritty"
-
-# ==============================================================================
-# Scrolling
-# ==============================================================================
 [scrolling]
-history = 10000
+history    = 20000
 multiplier = 3
 
-# ==============================================================================
-# Font Configuration
-# ==============================================================================
 [font]
 size = 11.5
+normal      = { family = "Iosevka Nerd Font", style = "Regular" }
+bold        = { family = "Iosevka Nerd Font", style = "Bold" }
+italic      = { family = "Iosevka Nerd Font", style = "Italic" }
+bold_italic = { family = "Iosevka Nerd Font", style = "Bold Italic" }
+offset      = { x = 0, y = 1 }
 
-[font.normal]
-family = "Iosevka Nerd Font"
-style = "Regular"
-
-[font.bold]
-family = "Iosevka Nerd Font"
-style = "Bold"
-
-[font.italic]
-family = "Iosevka Nerd Font"
-style = "Italic"
-
-[font.bold_italic]
-family = "Iosevka Nerd Font"
-style = "Bold Italic"
-
-[font.offset]
-x = 0
-y = 1
-
-# ==============================================================================
-# Cursor & Selection
-# ==============================================================================
 [cursor]
-style = { shape = "Block", blinking = "On" }
-blink_interval = 550
+style            = { shape = "Block", blinking = "On" }
+vi_mode_style    = { shape = "Underline", blinking = "Off" }
+blink_interval   = 550
+blink_timeout    = 0
 unfocused_hollow = true
 
 [selection]
@@ -73,3 +44,14 @@ save_to_clipboard = true
 
 [mouse]
 hide_when_typing = true
+
+# URL hints: alacritty's built-in default (click a link, or Ctrl+Shift+O)
+
+[keyboard]
+bindings = [
+    { key = "Return", mods = "Control|Shift", action = "SpawnNewInstance" },
+    { key = "Plus",   mods = "Control",       action = "IncreaseFontSize" },
+    { key = "Minus",  mods = "Control",       action = "DecreaseFontSize" },
+    { key = "Key0",   mods = "Control",       action = "ResetFontSize" },
+    { key = "Space",  mods = "Control|Shift", action = "ToggleViMode" },
+]
