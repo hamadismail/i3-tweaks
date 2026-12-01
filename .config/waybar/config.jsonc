@@ -113,7 +113,7 @@
     "interval": 1,
     "format": "<span color='#ff2a4f'></span>  {:%H:%M<span color='#5c4f55'>:%S</span>}",
     "format-alt": "<span color='#ff2a4f'></span>  {:%a %d %b %Y}",
-    "tooltip-format": "<tt>{calendar}</tt>\n<span color='#5c4f55'>left: date · right: year view · middle: timezone</span>",
+    "tooltip-format": "<tt>{calendar}</tt>",
     "on-click-middle": "~/.config/sway/scripts/timezone.sh",
     "calendar": {
       "mode": "month",
@@ -125,7 +125,7 @@
         "days":     "<span color='#e8e2e4'>{}</span>",
         "weeks":    "<span color='#5c4f55'>W{}</span>",
         "weekdays": "<span color='#ff6b35'><b>{}</b></span>",
-        "today":    "<span background='#ff2a4f' color='#0b0b0e'><b> {} </b></span>"
+        "today":    "<span background='#ff2a4f' color='#0b0b0e'><b>{}</b></span>"
       }
     },
     "actions": {

@@ -141,7 +141,8 @@ i3-tweaks/
 │   ├── share/wayland-sessions/    # "Sway (Crimson)" login-screen entry
 │   └── share/systemd/bootctl/     # systemd-boot template (unchanged)
 ├── .local/share/fonts/  .fonts/   # Iosevka Nerd Font & friends
-├── Pictures/Wallpapers/           # crimson.png (default) + 004.png
+├── Pictures/Wallpapers/           # 5 motivational designs (crimson.png is the default) + 004.png
+├── tools/make-wallpapers.py       # regenerates them: your own lines, any resolution
 ├── .zshrc  .zshenv  .bashrc       # .zshrc just loads ~/.config/zsh/*.zsh
 ├── install.sh                     # first-time setup
 └── update.sh                      # later updates: sync only what changed
@@ -385,7 +386,8 @@ cp ~/.config/sway/extras/swayfx.conf ~/.config/sway/config.d/90-swayfx.conf
 | Shell aliases, env vars, tokens | `~/.config/zsh/local.zsh` (git-ignored, loaded last) |
 | Terminal font / opacity / colors | `~/.config/foot/foot.ini` |
 | Night-light warmth | `NIGHTLIGHT_TEMP=3500` in `~/.config/sway/env` |
-| Wallpapers | drop images in `~/Pictures/Wallpapers`, then `Super + Shift + w` |
+| Wallpapers | five motivational Crimson designs are included (DISCIPLINE, the loop, no excuses, SHIP IT., wake·build·repeat). Pick with `Super + Shift + w` or randomize with `Super + Ctrl + w`. Add your own images to `~/Pictures/Wallpapers` |
+| Wallpaper text / resolution | edit the lines in `tools/make-wallpapers.py`, then `python3 tools/make-wallpapers.py 1920 1200` (any size) |
 
 Waybar reloads its CSS when you save. For everything else press `Super + Shift + c`.
 
