@@ -13,8 +13,6 @@ indicator-caps-lock
 
 indicator-radius=110
 indicator-thickness=8
-indicator-x-position=0
-indicator-y-position=0
 
 # Idle
 inside-color=0b0b0ecc
