@@ -1,10 +1,13 @@
 # greetd + tuigreet · "Crimson" terminal login
 # Installed to /etc/greetd/config.toml by install.sh (optional).
-# The `user` line is fixed up by the installer: "_greetd" on Debian/Ubuntu,
-# "greeter" on Arch/Fedora.
+# The `vt` and `user` lines are fixed up by the installer: "_greetd" on
+# Debian/Ubuntu, "greeter" on Arch/Fedora.
 
 [terminal]
-vt = 1
+# Must match the tty that greetd.service takes over (its Conflicts=getty@ttyN):
+# 7 on Debian/Ubuntu, 1 on Arch/Fedora. install.sh sets this automatically;
+# a wrong value puts the greeter on top of a text login and both fight.
+vt = 7
 
 [default_session]
 command = "tuigreet --time --time-format '%a %d %b · %H:%M:%S' --remember --remember-session --asterisks --asterisks-char '•' --window-padding 2 --container-padding 2 --greeting 'access restricted · authenticate to continue' --theme 'border=red;title=red;greet=darkgray;prompt=red;input=white;time=red;action=darkgray;button=red;container=black;text=gray' --cmd /usr/local/bin/sway-run"

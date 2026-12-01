@@ -419,6 +419,13 @@ setup_system() {
                 id _greetd >/dev/null 2>&1 && guser="_greetd"
                 sys_install 644 "$SCRIPT_DIR/_etc/greetd/config.toml" /etc/greetd/config.toml
                 run sudo sed -i "s/^user = .*/user = \"$guser\"/" /etc/greetd/config.toml
+                # Use the VT the distro's greetd.service owns (Conflicts=getty@ttyN):
+                # 7 on Debian/Ubuntu, 1 on Arch. Sharing a VT with getty breaks the greeter.
+                local gvt
+                gvt="$(systemctl cat greetd.service 2>/dev/null | sed -n 's/^Conflicts=.*getty@tty\([0-9]\+\).*/\1/p' | head -n1)"
+                gvt="${gvt:-7}"
+                run sudo sed -i "s/^vt = .*/vt = $gvt/" /etc/greetd/config.toml
+                info "greetd will run on tty$gvt"
                 run sudo mkdir -p /var/cache/tuigreet
                 run sudo chown "$guser:$guser" /var/cache/tuigreet
                 run sudo systemctl enable --force greetd.service
