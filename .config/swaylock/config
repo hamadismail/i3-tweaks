@@ -1,0 +1,55 @@
+# ┌────────────────────────────────────────────────────────────────────────┐
+# │  swaylock · "Crimson"  (plain swaylock; no swaylock-effects needed)    │
+# │  The image is passed by ~/.config/sway/scripts/lock.sh                 │
+# └────────────────────────────────────────────────────────────────────────┘
+
+color=0b0b0e
+font=Iosevka Nerd Font
+font-size=20
+
+show-failed-attempts
+ignore-empty-password
+indicator-caps-lock
+
+indicator-radius=110
+indicator-thickness=8
+indicator-x-position=0
+indicator-y-position=0
+
+# Idle
+inside-color=0b0b0ecc
+ring-color=2b1218ff
+line-color=00000000
+separator-color=00000000
+text-color=e8e2e4ff
+key-hl-color=ff2a4fff
+bs-hl-color=ff6b35ff
+
+# Clearing
+inside-clear-color=0b0b0ecc
+ring-clear-color=8b7d83ff
+text-clear-color=8b7d83ff
+line-clear-color=00000000
+
+# Verifying
+inside-ver-color=6e0a1bcc
+ring-ver-color=ff2a4fff
+text-ver-color=e8e2e4ff
+line-ver-color=00000000
+
+# Wrong password
+inside-wrong-color=ff2a4fcc
+ring-wrong-color=ff2a4fff
+text-wrong-color=0b0b0eff
+line-wrong-color=00000000
+
+# Caps lock
+inside-caps-lock-color=0b0b0ecc
+ring-caps-lock-color=ffb347ff
+text-caps-lock-color=ffb347ff
+caps-lock-key-hl-color=ff2a4fff
+caps-lock-bs-hl-color=ff6b35ff
+
+layout-bg-color=00000000
+layout-border-color=00000000
+layout-text-color=8b7d83ff

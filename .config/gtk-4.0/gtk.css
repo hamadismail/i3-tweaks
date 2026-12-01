@@ -1,0 +1,26 @@
+/* Crimson palette for GTK4 / libadwaita apps (Nautilus, Loupe, Settings…). */
+
+@define-color accent_color           #ff2a4f;
+@define-color accent_bg_color        #c4122f;
+@define-color accent_fg_color        #ffffff;
+@define-color destructive_color      #ff6b35;
+@define-color destructive_bg_color   #b8431c;
+
+@define-color window_bg_color        #0e0e12;
+@define-color window_fg_color        #e8e2e4;
+@define-color view_bg_color          #0b0b0e;
+@define-color view_fg_color          #e8e2e4;
+@define-color headerbar_bg_color     #0b0b0e;
+@define-color headerbar_fg_color     #e8e2e4;
+@define-color headerbar_backdrop_color #0b0b0e;
+@define-color sidebar_bg_color       #111116;
+@define-color sidebar_fg_color       #e8e2e4;
+@define-color sidebar_backdrop_color #111116;
+@define-color secondary_sidebar_bg_color #0e0e12;
+@define-color card_bg_color          #17171d;
+@define-color card_fg_color          #e8e2e4;
+@define-color dialog_bg_color        #111116;
+@define-color dialog_fg_color        #e8e2e4;
+@define-color popover_bg_color       #111116;
+@define-color popover_fg_color       #e8e2e4;
+@define-color thumbnail_bg_color     #17171d;

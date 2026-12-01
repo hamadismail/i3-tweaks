@@ -1,0 +1,24 @@
+/* Crimson accents for GTK3 apps on top of Adwaita-dark (Thunar, pavucontrol, …). */
+
+@define-color theme_selected_bg_color    #c4122f;
+@define-color theme_selected_fg_color    #ffffff;
+@define-color theme_bg_color             #111116;
+@define-color theme_base_color           #0b0b0e;
+@define-color theme_fg_color             #e8e2e4;
+@define-color theme_text_color           #e8e2e4;
+@define-color theme_unfocused_bg_color   #111116;
+@define-color theme_unfocused_base_color #0b0b0e;
+@define-color borders                    #2b1218;
+@define-color accent_color               #ff2a4f;
+@define-color accent_bg_color            #c4122f;
+@define-color accent_fg_color            #ffffff;
+
+window, .background { background-color: @theme_bg_color; }
+headerbar, .titlebar { background: #0b0b0e; border-bottom: 1px solid #2b1218; box-shadow: none; }
+*:selected, selection { background-color: #c4122f; color: #ffffff; }
+scale highlight, progressbar progress, levelbar block.filled { background-color: #ff2a4f; border-color: #ff2a4f; }
+switch:checked { background-color: #c4122f; border-color: #c4122f; }
+checkbutton check:checked, radiobutton radio:checked { background-color: #c4122f; border-color: #c4122f; color: #ffffff; }
+entry:focus, entry:focus-within { border-color: #ff2a4f; box-shadow: inset 0 0 0 1px #ff2a4f; }
+link, *:link { color: #ff5c77; }
+.sidebar row:selected, placessidebar row:selected { background-color: #6e0a1b; }

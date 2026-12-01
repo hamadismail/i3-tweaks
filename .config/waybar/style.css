@@ -1,0 +1,244 @@
+/* ┌────────────────────────────────────────────────────────────────────────┐
+   │  Waybar · "Crimson" — neon red on black, terminal aesthetics          │
+   │  GTK3 CSS. Saved changes apply live (reload_style_on_change).          │
+   └────────────────────────────────────────────────────────────────────────┘ */
+
+@define-color bg        #0b0b0e;
+@define-color bg_alt    #111116;
+@define-color surface   #17171d;
+@define-color overlay   #1f1f27;
+@define-color border    #2b1218;
+@define-color muted     #5c4f55;
+@define-color subtle    #8b7d83;
+@define-color fg        #e8e2e4;
+@define-color red       #ff2a4f;
+@define-color red_dim   #c4122f;
+@define-color red_deep  #6e0a1b;
+@define-color orange    #ff6b35;
+@define-color amber     #ffb347;
+@define-color green     #7bd88f;
+
+* {
+    font-family: "Iosevka Nerd Font", "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* ─── Bar ─────────────────────────────────────────────────────────────── */
+window#waybar {
+    background: alpha(@bg, 0.88);
+    color: @fg;
+    border: 1px solid alpha(@red, 0.30);
+    border-radius: 8px;
+}
+
+window#waybar.hidden { opacity: 0.2; }
+
+tooltip {
+    background: @bg_alt;
+    border: 1px solid @red_dim;
+    border-radius: 6px;
+}
+tooltip label {
+    color: @fg;
+    padding: 4px 6px;
+}
+
+/* ─── Shared "chip" look ─────────────────────────────────────────────── */
+#clock,
+#custom-media,
+#custom-recorder,
+#hardware,
+#network,
+#pulseaudio,
+#backlight,
+#battery,
+#custom-updates,
+#toggles,
+#tray,
+#custom-notification,
+#mode,
+#scratchpad,
+#window {
+    background: @surface;
+    border: 1px solid @border;
+    border-radius: 5px;
+    margin: 5px 0;
+    padding: 0 10px;
+}
+
+#cpu, #memory, #temperature, #disk,
+#custom-nightlight, #idle_inhibitor {
+    padding: 0 6px;
+    background: transparent;
+}
+
+#hardware, #toggles { padding: 0 4px; }
+
+#clock:hover, #custom-media:hover, #hardware:hover, #network:hover,
+#pulseaudio:hover, #backlight:hover, #battery:hover, #custom-updates:hover,
+#toggles:hover, #custom-notification:hover {
+    border-color: alpha(@red, 0.55);
+    background: @overlay;
+}
+
+/* ─── Left ───────────────────────────────────────────────────────────── */
+#custom-logo {
+    color: @bg;
+    background: @red;
+    font-size: 16px;
+    padding: 0 12px 0 11px;
+    margin: 5px 2px 5px 5px;
+    border-radius: 5px;
+}
+#custom-logo:hover { background: @fg; }
+
+#workspaces {
+    margin: 5px 0;
+    padding: 0 2px;
+    background: @surface;
+    border: 1px solid @border;
+    border-radius: 5px;
+}
+
+#workspaces button {
+    color: @muted;
+    padding: 0 8px;
+    margin: 3px 1px;
+    border-radius: 4px;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+    transition: all 0.15s ease;
+}
+
+#workspaces button.persistent { color: alpha(@muted, 0.6); }
+
+#workspaces button:hover {
+    color: @fg;
+    background: alpha(@red, 0.12);
+}
+
+#workspaces button.visible { color: @subtle; }
+
+#workspaces button.focused {
+    color: @bg;
+    background: @red;
+    box-shadow: 0 0 8px alpha(@red, 0.55);
+}
+
+#workspaces button.urgent {
+    color: @bg;
+    background: @orange;
+    animation: pulse 0.9s ease-in-out infinite alternate;
+}
+
+#mode {
+    color: @bg;
+    background: @red;
+    border-color: @red;
+    font-weight: 800;
+    animation: pulse 1.2s ease-in-out infinite alternate;
+}
+
+#scratchpad { color: @amber; }
+
+#window {
+    color: @subtle;
+    border-left: 2px solid @red;
+    border-radius: 0 5px 5px 0;
+    margin-left: 4px;
+}
+
+window#waybar.empty #window {
+    background: transparent;
+    border-color: transparent;
+}
+
+/* ─── Center ─────────────────────────────────────────────────────────── */
+#clock {
+    color: @red;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 0 14px;
+    border-color: alpha(@red, 0.45);
+    text-shadow: 0 0 6px alpha(@red, 0.55);
+}
+
+/* ─── Right ──────────────────────────────────────────────────────────── */
+#custom-media { color: @fg; }
+#custom-media.paused { color: @muted; }
+#custom-media.stream { color: @subtle; }
+
+#custom-recorder {
+    color: @bg;
+    background: @red;
+    border-color: @red;
+    font-weight: 800;
+    animation: pulse 0.8s ease-in-out infinite alternate;
+}
+
+#cpu.warning, #memory.warning, #disk.warning { color: @amber; }
+#cpu.critical, #memory.critical, #disk.critical, #temperature.critical {
+    color: @red;
+    animation: blink-text 0.8s steps(2) infinite;
+}
+
+#network.disconnected, #network.linked { color: @orange; }
+#pulseaudio.muted { color: @muted; }
+
+#battery.charging, #battery.plugged, #battery.full { color: @green; }
+#battery.warning:not(.charging) { color: @amber; }
+#battery.critical:not(.charging) {
+    color: @bg;
+    background: @red;
+    animation: pulse 0.6s ease-in-out infinite alternate;
+}
+
+#custom-updates { color: @amber; }
+
+#custom-nightlight.on  { color: @amber; }
+#custom-nightlight.off { color: @muted; }
+#idle_inhibitor.deactivated { color: @muted; }
+#idle_inhibitor.activated   { color: @red; }
+
+#tray > .passive        { -gtk-icon-effect: dim; }
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: alpha(@red, 0.25);
+}
+#tray menu {
+    background: @bg_alt;
+    border: 1px solid @border;
+    color: @fg;
+}
+#tray menu menuitem:hover { background: @red_deep; }
+
+#custom-notification { color: @fg; padding: 0 11px; }
+
+#custom-power {
+    color: @red;
+    background: @surface;
+    border: 1px solid alpha(@red, 0.45);
+    border-radius: 5px;
+    padding: 0 12px 0 11px;
+    margin: 5px 5px 5px 2px;
+}
+#custom-power:hover {
+    color: @bg;
+    background: @red;
+    box-shadow: 0 0 10px alpha(@red, 0.6);
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────── */
+@keyframes pulse {
+    from { opacity: 1.0; }
+    to   { opacity: 0.55; }
+}
+
+@keyframes blink-text {
+    to { color: @fg; }
+}

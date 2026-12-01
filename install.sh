@@ -1,620 +1,486 @@
 #!/usr/bin/env bash
 # ┌────────────────────────────────────────────────────────────────────────────┐
-# │  i3-tweaks — Automated Multi-Distro Setup & Installer Script               │
-# │  Author  : Hamad Ismail (@hamadismail)                                     │
-# │  Mail    : hamad.ismail.gub@gmail.com                                      │
-# │  Repo    : https://github.com/hamadismail/i3-tweaks                        │
+# │  Crimson — Sway (Wayland) desktop installer                                │
+# │  Author : Hamad Ismail (@hamadismail)                                      │
+# │  Repo   : https://github.com/hamadismail/i3-tweaks                         │
+# │                                                                            │
+# │  ./install.sh            interactive                                       │
+# │  ./install.sh --yes      accept the recommended answer for every question  │
+# │  ./install.sh --dry-run  print what would happen, change nothing           │
 # └────────────────────────────────────────────────────────────────────────────┘
 
 set -u
 
-# ==============================================================================
-# 1. COLORS, FORMATTING & LOGGING HELPERS
-# ==============================================================================
-BOLD="\033[1m"
-DIM="\033[2m"
-RED="\033[1;31m"
-GREEN="\033[1;32m"
-YELLOW="\033[1;33m"
-BLUE="\033[1;34m"
-MAGENTA="\033[1;35m"
-CYAN="\033[1;36m"
-RESET="\033[0m"
+# ══════════════════════════════════════════════════════════════════════════════
+#  0. Output helpers
+# ══════════════════════════════════════════════════════════════════════════════
+R=$'\e[38;2;255;42;79m'; RD=$'\e[38;2;110;10;27m'; O=$'\e[38;2;255;107;53m'
+G=$'\e[38;2;123;216;143m'; A=$'\e[38;2;255;179;71m'; M=$'\e[38;2;139;125;131m'
+W=$'\e[38;2;232;226;228m'; B=$'\e[1m'; X=$'\e[0m'
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
+BACKUP_DIR="$HOME/.config-backup/crimson-$(date +%Y%m%d-%H%M%S)"
 AUTO_YES=false
+DRY_RUN=false
 
 for arg in "$@"; do
     case "$arg" in
-        -y|--yes)
-            AUTO_YES=true
-            ;;
+        -y|--yes)     AUTO_YES=true ;;
+        -n|--dry-run) DRY_RUN=true ;;
         -h|--help)
-            echo -e "${BOLD}${CYAN}i3-tweaks Installer${RESET}"
-            echo -e "Usage: ./install.sh [OPTIONS]"
-            echo -e ""
-            echo -e "Options:"
-            echo -e "  -y, --yes    Accept default recommended prompts non-interactively"
-            echo -e "  -h, --help   Show this help message"
-            exit 0
-            ;;
+            sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
+            exit 0 ;;
+        *) echo "unknown option: $arg (see --help)"; exit 1 ;;
     esac
 done
 
-print_banner() {
+banner() {
     clear 2>/dev/null || true
-    echo -e "${CYAN}"
-    cat << "EOF"
-  ┌──────────────────────────────────────────────────────────────────────┐
-  │   _ _____      _                     _                               │
-  │  (_)___ /     | |_ __      _____  __| |ks                            │
-  │  | | |_ \ ____| __|\ \ /\ / / _ \/ _` | |/ / __|                     │
-  │  | |___) |____| |_  \ V  V /  __/ (_| |   <\__ \                     │
-  │  |_|____/      \__|  \_/\_/ \___|\__,_|_|\_\___/                     │
-  │                                                                      │
-  │  Nordic Dark i3wm Desktop Environment Installer                      │
-  │  Created by Hamad Ismail (@hamadismail)                              │
-  └──────────────────────────────────────────────────────────────────────┘
+    printf '%s' "$R"
+    cat <<'EOF'
+   ██████╗██████╗ ██╗███╗   ███╗███████╗ ██████╗ ███╗   ██╗
+  ██╔════╝██╔══██╗██║████╗ ████║██╔════╝██╔═══██╗████╗  ██║
+  ██║     ██████╔╝██║██╔████╔██║███████╗██║   ██║██╔██╗ ██║
+  ██║     ██╔══██╗██║██║╚██╔╝██║╚════██║██║   ██║██║╚██╗██║
+  ╚██████╗██║  ██║██║██║ ╚═╝ ██║███████║╚██████╔╝██║ ╚████║
+   ╚═════╝╚═╝  ╚═╝╚═╝╚═╝     ╚═╝╚══════╝ ╚═════╝ ╚═╝  ╚═══╝
 EOF
-    echo -e "${RESET}"
+    printf '%s  // sway · wayland · red-on-black   %sby @hamadismail%s\n\n' "$M" "$RD" "$X"
 }
 
-info()    { echo -e "${BLUE}[INFO]${RESET} $1"; }
-success() { echo -e "${GREEN}[OK]${RESET}   $1"; }
-warn()    { echo -e "${YELLOW}[WARN]${RESET} $1"; }
-error()   { echo -e "${RED}[ERR]${RESET}  $1"; }
-step()    { echo -e "\n${MAGENTA}==> ${BOLD}$1${RESET}"; }
+info()  { printf '%s[·]%s %s\n' "$M" "$X" "$*"; }
+ok()    { printf '%s[✓]%s %s\n' "$G" "$X" "$*"; }
+warn()  { printf '%s[!]%s %s\n' "$A" "$X" "$*"; }
+err()   { printf '%s[✗]%s %s\n' "$R" "$X" "$*"; }
+step()  { printf '\n%s━━ %s%s%s %s\n' "$RD" "$R$B" "$*" "$X" "$RD━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━$X"; }
 
-# Interactive Yes/No prompt helper
-# Usage: confirm "Question?" "Y" (default Yes) or confirm "Question?" "N" (default No)
+# Run a command, or just print it in --dry-run mode
+run() {
+    if $DRY_RUN; then printf '%s  $ %s%s\n' "$M" "$*" "$X" >&2; return 0; fi
+    "$@"
+}
+
+# confirm "Question?" Y|N   → returns 0 for yes
 confirm() {
-    local prompt_text="$1"
-    local default_ans="${2:-Y}"
-
-    if [[ "$AUTO_YES" == true ]]; then
-        [[ "$default_ans" =~ ^[Yy]$ ]] && return 0 || return 1
-    fi
-
-    local yn_hint="[Y/n]"
-    [[ "$default_ans" =~ ^[Nn]$ ]] && yn_hint="[y/N]"
-
+    local q="$1" def="${2:-Y}" hint reply
+    if $AUTO_YES; then [[ "$def" =~ ^[Yy]$ ]]; return; fi
+    [[ "$def" =~ ^[Yy]$ ]] && hint="[Y/n]" || hint="[y/N]"
     while true; do
-        echo -ne "${CYAN}[?]${RESET} ${BOLD}${prompt_text}${RESET} ${yn_hint}: "
+        printf '%s[?]%s %s%s%s %s ' "$R" "$X" "$B" "$q" "$X" "$M$hint$X" >&2
         read -r reply
-        reply="${reply:-$default_ans}"
+        reply="${reply:-$def}"
         case "$reply" in
-            [Yy]* ) return 0 ;;
-            [Nn]* ) return 1 ;;
-            * ) echo -e "${YELLOW}    Please answer y (yes) or n (no).${RESET}" ;;
+            [Yy]*) return 0 ;;
+            [Nn]*) return 1 ;;
         esac
     done
 }
 
-# ==============================================================================
-# 2. DETECT LINUX DISTRIBUTION
-# ==============================================================================
-DISTRO_FAMILY="unknown"
-DISTRO_NAME="Unknown Linux"
-DISTRO_ID="unknown"
+# choose "Question" default option1 option2 …  → echoes the chosen number
+choose() {
+    local q="$1" def="$2"; shift 2
+    local i=1 reply
+    if $AUTO_YES; then echo "$def"; return; fi
+    printf '%s[?]%s %s%s%s\n' "$R" "$X" "$B" "$q" "$X" >&2
+    for opt in "$@"; do printf '    %s%d)%s %s\n' "$R" "$i" "$X" "$opt" >&2; i=$((i + 1)); done
+    printf '    %schoice [%s]:%s ' "$M" "$def" "$X" >&2
+    read -r reply
+    echo "${reply:-$def}"
+}
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  1. Distro detection
+# ══════════════════════════════════════════════════════════════════════════════
+DISTRO_FAMILY="unknown"; DISTRO_NAME="Linux"; PM=""
 
 detect_distro() {
     if [[ -f /etc/os-release ]]; then
         # shellcheck disable=SC1091
         . /etc/os-release
         DISTRO_NAME="${PRETTY_NAME:-${NAME:-Linux}}"
-        DISTRO_ID="${ID:-unknown}"
-        local id_like="${ID_LIKE:-}"
-
-        case "$DISTRO_ID $id_like" in
-            *arch*|*manjaro*|*endeavouros*|*garuda*|*artix*|*cachyos*)
-                DISTRO_FAMILY="arch"
-                ;;
-            *ubuntu*|*debian*|*linuxmint*|*pop*|*kali*|*elementary*|*zorin*|*parrot*|*raspbian*)
-                DISTRO_FAMILY="debian"
-                ;;
-            *fedora*|*rhel*|*centos*|*rocky*|*almalinux*|*nobara*)
-                DISTRO_FAMILY="fedora"
-                ;;
-            *suse*|*opensuse*)
-                DISTRO_FAMILY="suse"
-                ;;
-            *void*)
-                DISTRO_FAMILY="void"
-                ;;
-            *)
-                DISTRO_FAMILY="unknown"
-                ;;
+        case "${ID:-} ${ID_LIKE:-}" in
+            *arch*|*manjaro*|*endeavouros*|*garuda*|*cachyos*|*artix*) DISTRO_FAMILY=arch;   PM=pacman ;;
+            *debian*|*ubuntu*|*mint*|*pop*|*kali*|*zorin*|*elementary*) DISTRO_FAMILY=debian; PM=apt ;;
+            *fedora*|*rhel*|*centos*|*rocky*|*alma*|*nobara*)           DISTRO_FAMILY=fedora; PM=dnf ;;
+            *suse*)                                                     DISTRO_FAMILY=suse;   PM=zypper ;;
+            *void*)                                                     DISTRO_FAMILY=void;   PM=xbps ;;
         esac
     fi
 }
 
-# ==============================================================================
-# 3. MULTI-DISTRO PACKAGE INSTALLATION
-# ==============================================================================
+# ══════════════════════════════════════════════════════════════════════════════
+#  2. Packages
+#     Each list is filtered against the repos, so a missing package is skipped
+#     instead of aborting the whole install.
+# ══════════════════════════════════════════════════════════════════════════════
+PKGS_DEBIAN=(
+    # compositor & session
+    sway swaybg swayidle swaylock xwayland
+    waybar sway-notification-center swayosd
+    rofi rofimoji wtype
+    xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils libgtk-3-bin
+    policykit-1-gnome gnome-keyring dex
+    # capture & clipboard
+    grim slurp swappy wf-recorder wl-clipboard cliphist hyprpicker imagemagick
+    # hardware & media
+    pipewire pipewire-pulse wireplumber pulseaudio-utils pavucontrol
+    brightnessctl playerctl wlsunset autotiling
+    network-manager network-manager-gnome blueman
+    # apps & CLI
+    foot foot-terminfo alacritty thunar thunar-archive-plugin file-roller imv mpv
+    btop fastfetch starship eza bat fd-find fzf zoxide ripgrep jq libnotify-bin
+    zsh git curl wget unzip fontconfig ibus
+    # look & feel
+    papirus-icon-theme bibata-cursor-theme adwaita-icon-theme gnome-themes-extra
+    fonts-jetbrains-mono fonts-noto-color-emoji fonts-font-awesome
+    nwg-look wdisplays qt6-wayland qtwayland5
+)
 
-install_arch_packages() {
-    step "Installing Official Arch Linux Packages via pacman"
-    local pkgs=(
-        xorg-server xorg-xinit xorg-xprop xorg-xrandr
-        i3-wm i3status i3lock xss-lock dex
-        polybar rofi dmenu picom feh conky
-        alacritty thunar ranger neofetch htop
-        pavucontrol alsa-utils playerctl mpd mpc
-        networkmanager network-manager-applet
-        brightnessctl xorg-xbacklight
-        maim xdotool xclip libnotify dunst
-        polkit-gnome lxappearance ibus
-        lightdm lightdm-gtk-greeter
-        zsh git curl wget bc
-        papirus-icon-theme cantarell-fonts ttf-dejavu ttf-hack ttf-jetbrains-mono
-    )
+PKGS_ARCH=(
+    sway swaybg swayidle swaylock xorg-xwayland
+    waybar swaync swayosd
+    rofi rofimoji wtype
+    xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils gtk3
+    polkit-gnome gnome-keyring dex
+    grim slurp swappy wf-recorder wl-clipboard cliphist hyprpicker imagemagick
+    pipewire pipewire-pulse wireplumber pavucontrol
+    brightnessctl playerctl wlsunset autotiling
+    networkmanager network-manager-applet blueman
+    foot alacritty thunar thunar-archive-plugin file-roller imv mpv
+    btop fastfetch starship eza bat fd fzf zoxide ripgrep jq libnotify pacman-contrib
+    zsh git curl wget unzip fontconfig ibus
+    papirus-icon-theme adwaita-icon-theme gnome-themes-extra
+    ttf-iosevka-nerd ttf-jetbrains-mono-nerd noto-fonts-emoji ttf-font-awesome
+    nwg-look wdisplays qt5-wayland qt6-wayland
+)
+PKGS_ARCH_AUR=(bibata-cursor-theme-bin)
 
-    # Check if PipeWire is active vs PulseAudio
-    if pacman -Qq pipewire-pulse >/dev/null 2>&1 || pgrep -x pipewire >/dev/null 2>&1; then
-        info "Detected PipeWire audio server; keeping PipeWire packages."
-        pkgs+=(pipewire pipewire-pulse wireplumber)
+PKGS_FEDORA=(
+    sway swaybg swayidle swaylock xorg-x11-server-Xwayland
+    waybar SwayNotificationCenter swayosd
+    rofi-wayland rofimoji wtype
+    xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils gtk3
+    polkit-gnome gnome-keyring dex-autostart
+    grim slurp swappy wf-recorder wl-clipboard cliphist ImageMagick
+    pipewire pipewire-pulseaudio wireplumber pavucontrol
+    brightnessctl playerctl wlsunset autotiling
+    NetworkManager network-manager-applet blueman
+    foot alacritty thunar file-roller imv mpv
+    btop fastfetch eza bat fd-find fzf zoxide ripgrep jq libnotify
+    zsh git curl wget unzip fontconfig ibus
+    papirus-icon-theme adwaita-icon-theme jetbrains-mono-fonts google-noto-emoji-fonts fontawesome-fonts-all
+    nwg-look wdisplays qt5-qtwayland qt6-qtwayland
+)
+
+PKGS_SUSE=(
+    sway swaybg swayidle swaylock xwayland waybar SwayNotificationCenter rofi-wayland wtype
+    xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils polkit-gnome gnome-keyring
+    grim slurp swappy wf-recorder wl-clipboard cliphist ImageMagick
+    pipewire pipewire-pulseaudio wireplumber pavucontrol brightnessctl playerctl wlsunset autotiling
+    NetworkManager NetworkManager-applet blueman
+    foot alacritty thunar file-roller imv mpv btop fastfetch starship eza bat fd fzf zoxide ripgrep jq libnotify-tools
+    zsh git curl wget unzip fontconfig ibus papirus-icon-theme jetbrains-mono-fonts noto-coloremoji-fonts nwg-look wdisplays
+)
+
+PKGS_VOID=(
+    sway swaybg swayidle swaylock xorg-server-xwayland Waybar SwayNotificationCenter rofi rofimoji wtype
+    xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils polkit-gnome gnome-keyring
+    grim slurp swappy wf-recorder wl-clipboard cliphist ImageMagick
+    pipewire wireplumber pavucontrol brightnessctl playerctl wlsunset autotiling
+    NetworkManager network-manager-applet blueman
+    foot alacritty Thunar file-roller imv mpv btop fastfetch starship eza bat fd fzf zoxide ripgrep jq libnotify
+    zsh git curl wget unzip fontconfig ibus papirus-icon-theme font-awesome6 noto-fonts-emoji nwg-look wdisplays
+)
+
+pkg_available() {
+    case "$PM" in
+        apt)    apt-cache show "$1" >/dev/null 2>&1 ;;
+        pacman) pacman -Si "$1" >/dev/null 2>&1 ;;
+        zypper) zypper -q info "$1" 2>/dev/null | grep -q '^Name' ;;
+        xbps)   xbps-query -R "$1" >/dev/null 2>&1 ;;
+        *)      return 0 ;;
+    esac
+}
+
+install_list() {
+    local wanted=("$@") have=() missing=()
+    info "Checking ${#wanted[@]} packages against your repositories…"
+    if [[ "$PM" == "dnf" ]]; then
+        have=("${wanted[@]}")      # dnf skips unknown names itself (see below)
     else
-        if confirm "Install PulseAudio (or choose 'n' to use PipeWire instead)?" "Y"; then
-            pkgs+=(pulseaudio pulseaudio-alsa)
-        else
-            pkgs+=(pipewire pipewire-pulse wireplumber)
-        fi
-    fi
-
-    sudo pacman -Syu --needed "${pkgs[@]}" || warn "Some pacman packages could not be installed; continuing..."
-
-    # AUR Packages Prompt
-    step "Optional AUR Packages (Themes, Fonts & Extras)"
-    echo -e "  ${DIM}Suggested AUR packages: nordic-darker-theme, arc-gtk-theme, ttf-iosevka-nerd, rofi-emoji, ulauncher, oh-my-posh-bin, google-chrome${RESET}"
-    if confirm "Would you like to install optional AUR packages?" "Y"; then
-        local aur_helper=""
-        if command -v yay >/dev/null 2>&1; then
-            aur_helper="yay"
-        elif command -v paru >/dev/null 2>&1; then
-            aur_helper="paru"
-        else
-            warn "No AUR helper (yay/paru) found."
-            if confirm "Would you like to build and install 'yay' now?" "Y"; then
-                sudo pacman -S --needed git base-devel
-                local tmp_yay
-                tmp_yay="$(mktemp -d)"
-                git clone https://aur.archlinux.org/yay-bin.git "$tmp_yay/yay-bin" && \
-                    (cd "$tmp_yay/yay-bin" && makepkg -si --noconfirm)
-                rm -rf "$tmp_yay"
-                command -v yay >/dev/null 2>&1 && aur_helper="yay"
-            fi
-        fi
-
-        if [[ -n "$aur_helper" ]]; then
-            local aur_pkgs=(
-                nordic-darker-theme
-                arc-gtk-theme
-                ttf-iosevka-nerd
-                rofi-emoji
-                ulauncher
-                oh-my-posh-bin
-            )
-            if confirm "Also install Google Chrome (google-chrome) from AUR?" "N"; then
-                aur_pkgs+=(google-chrome)
-            fi
-            "$aur_helper" -S --needed "${aur_pkgs[@]}" || warn "Some AUR packages failed to install."
-        fi
-    fi
-}
-
-install_debian_packages() {
-    step "Installing Packages for Debian / Ubuntu Family via apt"
-    sudo apt-get update -y
-
-    local pkgs=(
-        xorg x11-xserver-utils x11-utils
-        i3 i3status i3lock xss-lock dex
-        polybar rofi suckless-tools picom feh conky-all
-        thunar ranger htop
-        pulseaudio-utils pavucontrol alsa-utils
-        playerctl mpd mpc
-        network-manager network-manager-gnome
-        brightnessctl xbacklight
-        maim xdotool xclip libnotify-bin dunst
-        policykit-1-gnome lxappearance ibus
-        lightdm lightdm-gtk-greeter
-        zsh git curl wget bc unzip fontconfig
-        papirus-icon-theme arc-theme
-        fonts-cantarell fonts-dejavu fonts-hack fonts-jetbrains-mono
-    )
-
-    # Install available packages resiliently
-    local installable=()
-    for pkg in "${pkgs[@]}"; do
-        if apt-cache show "$pkg" >/dev/null 2>&1; then
-            installable+=("$pkg")
-        else
-            warn "Package '$pkg' not found in apt cache, skipping..."
-        fi
-    done
-
-    sudo apt-get install -y "${installable[@]}" || warn "Some apt packages encountered issues."
-
-    # Handle Alacritty & Neofetch/Fastfetch on Ubuntu/Debian
-    if ! command -v alacritty >/dev/null 2>&1; then
-        if apt-cache show alacritty >/dev/null 2>&1; then
-            sudo apt-get install -y alacritty || true
-        else
-            warn "Alacritty is not in your default apt repositories."
-            info "Suggestion: Install Alacritty via PPA (sudo add-apt-repository ppa:aslatter/ppa) or Cargo (cargo install alacritty)."
-        fi
-    fi
-
-    if apt-cache show neofetch >/dev/null 2>&1; then
-        sudo apt-get install -y neofetch || true
-    elif apt-cache show fastfetch >/dev/null 2>&1; then
-        info "Installing 'fastfetch' (modern replacement for neofetch on newer Debian/Ubuntu)..."
-        sudo apt-get install -y fastfetch || true
-    fi
-}
-
-install_fedora_packages() {
-    step "Installing Packages for Fedora / RHEL Family via dnf"
-    local pkgs=(
-        xorg-x11-server-Xorg xorg-x11-xinit xprop xrandr
-        i3 i3status i3lock xss-lock dex-autostart
-        polybar rofi dmenu picom feh conky
-        alacritty thunar ranger htop
-        pulseaudio-utils pavucontrol alsa-utils
-        playerctl mpd mpc
-        NetworkManager network-manager-applet
-        brightnessctl xbacklight
-        maim xdotool xclip libnotify dunst
-        polkit-gnome lxappearance ibus
-        lightdm lightdm-gtk
-        zsh git curl wget bc unzip fontconfig
-        papirus-icon-theme arc-theme
-        abattis-cantarell-fonts dejavu-sans-mono-fonts jetbrains-mono-fonts
-    )
-
-    sudo dnf install -y --skip-unavailable "${pkgs[@]}" || sudo dnf install -y "${pkgs[@]}" || warn "Some dnf packages could not be installed."
-}
-
-install_suse_packages() {
-    step "Installing Packages for openSUSE via zypper"
-    local pkgs=(
-        xorg-x11-server xinit xprop xrandr
-        i3 i3status i3lock xss-lock dex
-        polybar rofi dmenu picom feh conky
-        alacritty thunar ranger htop
-        pulseaudio-utils pavucontrol alsa-utils
-        playerctl mpd mpc
-        NetworkManager NetworkManager-applet
-        brightnessctl xbacklight
-        maim xdotool xclip libnotify-tools dunst
-        polkit-gnome lxappearance ibus
-        lightdm lightdm-gtk-greeter
-        zsh git curl wget bc unzip fontconfig
-        papirus-icon-theme
-        cantarell-fonts dejavu-fonts hack-fonts jetbrains-mono-fonts
-    )
-
-    sudo zypper --non-interactive install --auto-agree-with-licenses "${pkgs[@]}" || warn "Some zypper packages could not be installed."
-}
-
-install_void_packages() {
-    step "Installing Packages for Void Linux via xbps-install"
-    local pkgs=(
-        xorg xinit xprop xrandr
-        i3 i3status i3lock xss-lock dex
-        polybar rofi dmenu picom feh conky
-        alacritty Thunar ranger htop
-        pulseaudio-utils pavucontrol alsa-utils
-        playerctl mpd mpc
-        NetworkManager network-manager-applet
-        brightnessctl xbacklight
-        maim xdotool xclip libnotify dunst
-        polkit-gnome lxappearance ibus
-        lightdm lightdm-gtk3-greeter
-        zsh git curl wget bc unzip fontconfig
-        papirus-icon-theme cantarell-fonts dejavu-fonts-ttf font-hack-ttf
-    )
-    sudo xbps-install -Sy "${pkgs[@]}" || warn "Some xbps packages could not be installed."
-}
-
-# ==============================================================================
-# 4. NORDIC GTK THEME INSTALLER (FOR NON-ARCH DISTROS OR IF MISSING)
-# ==============================================================================
-install_nordic_theme() {
-    if [[ -d /usr/share/themes/Nordic-darker ]] || [[ -d "$HOME/.themes/Nordic-darker" ]]; then
-        success "Nordic-darker GTK theme is already installed."
-        return 0
-    fi
-
-    if confirm "Install 'Nordic-darker' GTK theme to ~/.themes for matching GTK window appearance?" "Y"; then
-        mkdir -p "$HOME/.themes"
-        info "Cloning Nordic-darker GTK theme..."
-        if git clone --depth 1 https://github.com/EliverLara/Nordic.git "$HOME/.themes/Nordic-darker" 2>/dev/null; then
-            success "Installed Nordic-darker GTK theme to ~/.themes/Nordic-darker"
-        else
-            warn "Could not clone Nordic theme from GitHub. You can install it later via your package manager."
-        fi
-    fi
-}
-
-# ==============================================================================
-# 5. BACKUP & COPY USER DOTFILES (.config, .local, .fonts, Pictures)
-# ==============================================================================
-setup_dotfiles() {
-    step "Backing Up Existing Configurations"
-    local dirs_to_backup=(i3 polybar rofi picom alacritty conky gtk-3.0 neofetch feh mpd ulauncher zed)
-    local backed_up=false
-
-    for d in "${dirs_to_backup[@]}"; do
-        if [[ -d "$HOME/.config/$d" ]]; then
-            mkdir -p "$BACKUP_DIR/.config"
-            cp -r "$HOME/.config/$d" "$BACKUP_DIR/.config/"
-            backed_up=true
-        fi
-    done
-
-    for f in .bashrc .zshrc; do
-        if [[ -f "$HOME/$f" ]]; then
-            mkdir -p "$BACKUP_DIR"
-            cp "$HOME/$f" "$BACKUP_DIR/$f"
-            backed_up=true
-        fi
-    done
-
-    if [[ "$backed_up" == true ]]; then
-        success "Existing configurations backed up to: $BACKUP_DIR"
-    else
-        info "No conflicting existing configs found to back up."
-    fi
-
-    step "Installing i3-tweaks User Configurations & Fonts"
-    mkdir -p "$HOME/.config" "$HOME/.local/share" "$HOME/.fonts" "$HOME/Pictures/Wallpapers" "$HOME/Pictures/Screenshots"
-
-    # Copy .config
-    cp -r "$SCRIPT_DIR/.config/"* "$HOME/.config/"
-    success "Copied .config/* -> ~/.config/"
-
-    # Copy .local/share (fonts & flatpak overrides)
-    if [[ -d "$SCRIPT_DIR/.local/share" ]]; then
-        cp -r "$SCRIPT_DIR/.local/share/"* "$HOME/.local/share/"
-        success "Copied .local/share/* -> ~/.local/share/"
-    fi
-
-    # Copy .fonts
-    if [[ -d "$SCRIPT_DIR/.fonts" ]]; then
-        cp -r "$SCRIPT_DIR/.fonts/"* "$HOME/.fonts/"
-        success "Copied .fonts/* -> ~/.fonts/"
-    fi
-
-    # Copy Wallpapers
-    if [[ -d "$SCRIPT_DIR/Pictures/Wallpapers" ]]; then
-        cp -r "$SCRIPT_DIR/Pictures/Wallpapers/"* "$HOME/Pictures/Wallpapers/"
-        success "Copied Wallpapers -> ~/Pictures/Wallpapers/"
-    fi
-
-    # Make all Polybar & Rofi scripts executable
-    chmod +x "$HOME/.config/polybar/launch.sh" 2>/dev/null || true
-    chmod +x "$HOME/.config/polybar/preview.sh" 2>/dev/null || true
-    chmod +x "$HOME/.config/polybar/scripts/"*.sh 2>/dev/null || true
-    chmod +x "$HOME/.config/polybar/scripts/checkupdates" 2>/dev/null || true
-    success "Set executable permissions on Polybar & Rofi scripts"
-
-    # Adapt browser command in i3/Polybar if google-chrome-stable is not installed
-    if ! command -v google-chrome-stable >/dev/null 2>&1; then
-        local detected_browser=""
-        for b in google-chrome chromium chromium-browser brave-browser firefox; do
-            if command -v "$b" >/dev/null 2>&1; then
-                detected_browser="$b"
-                break
-            fi
+        for p in "${wanted[@]}"; do
+            if pkg_available "$p"; then have+=("$p"); else missing+=("$p"); fi
         done
-        if [[ -n "$detected_browser" ]]; then
-            info "Note: 'google-chrome-stable' not found, but '$detected_browser' is installed."
-            if confirm "Update default browser in ~/.config/i3/config to '$detected_browser'?" "Y"; then
-                sed -i "s/set \$browser google-chrome-stable/set \$browser $detected_browser/g" "$HOME/.config/i3/config"
-                success "Updated default browser in i3 config to '$detected_browser'."
-            fi
-        fi
     fi
+    ((${#missing[@]})) && warn "Not in your repos, skipped: ${missing[*]}"
+    ((${#have[@]})) || return 0
 
-    # Refresh font cache
-    if command -v fc-cache >/dev/null 2>&1; then
-        info "Refreshing system font cache..."
-        fc-cache -f >/dev/null 2>&1
-        success "Font cache updated."
+    case "$PM" in
+        apt)    run sudo apt-get install -y "${have[@]}" ;;
+        pacman) run sudo pacman -Syu --needed --noconfirm "${have[@]}" ;;   # -Syu: no partial upgrades
+        dnf)    run sudo dnf install -y --skip-unavailable "${have[@]}" \
+                    || run sudo dnf install -y --setopt=strict=0 "${have[@]}" ;;
+        zypper) run sudo zypper --non-interactive install --auto-agree-with-licenses "${have[@]}" ;;
+        xbps)   run sudo xbps-install -Sy "${have[@]}" ;;
+    esac || warn "Some packages failed to install; continuing."
+}
+
+AUR_HELPER=""
+find_aur_helper() {
+    command -v yay  >/dev/null 2>&1 && { AUR_HELPER=yay;  return; }
+    command -v paru >/dev/null 2>&1 && { AUR_HELPER=paru; return; }
+    if confirm "No AUR helper found. Build 'yay' now?" Y; then
+        run sudo pacman -S --needed --noconfirm git base-devel
+        local tmp; tmp="$(mktemp -d)"
+        run git clone --depth 1 https://aur.archlinux.org/yay-bin.git "$tmp/yay-bin" \
+            && (cd "$tmp/yay-bin" && run makepkg -si --noconfirm)
+        rm -rf "$tmp"
+        command -v yay >/dev/null 2>&1 && AUR_HELPER=yay
     fi
 }
 
-# ==============================================================================
-# 6. SHELL CONFIGURATION (.bashrc, .zshrc, Oh My Zsh, Oh My Posh)
-# ==============================================================================
+install_packages() {
+    step "Packages"
+    case "$DISTRO_FAMILY" in
+        debian)
+            run sudo apt-get update
+            install_list "${PKGS_DEBIAN[@]}" ;;
+        arch)
+            install_list "${PKGS_ARCH[@]}"
+            find_aur_helper
+            if [[ -n "$AUR_HELPER" ]]; then
+                run "$AUR_HELPER" -S --needed --noconfirm "${PKGS_ARCH_AUR[@]}" || warn "AUR packages failed."
+                if confirm "Install SwayFX (sway + blur, shadows, rounded corners) from the AUR? It replaces sway." N; then
+                    run "$AUR_HELPER" -S --needed swayfx || warn "SwayFX install failed; plain sway stays."
+                fi
+            fi ;;
+        fedora) install_list "${PKGS_FEDORA[@]}" ;;
+        suse)   install_list "${PKGS_SUSE[@]}" ;;
+        void)   install_list "${PKGS_VOID[@]}" ;;
+        *)      warn "Unknown distro: install sway, waybar, swaync, rofi (2.x), grim, slurp, wl-clipboard, cliphist, swaylock, swayidle yourself."
+                return ;;
+    esac
+
+    # Starship isn't packaged everywhere
+    if ! command -v starship >/dev/null 2>&1 && confirm "Starship prompt not found. Install it to ~/.local/bin?" Y; then
+        run mkdir -p "$HOME/.local/bin"
+        if $DRY_RUN; then run "curl -sS https://starship.rs/install.sh | sh -s -- -y -b ~/.local/bin"
+        else curl -sS https://starship.rs/install.sh | sh -s -- -y -b "$HOME/.local/bin" || warn "Starship install failed."
+        fi
+    fi
+}
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  3. Dotfiles
+# ══════════════════════════════════════════════════════════════════════════════
+CONFIG_ITEMS=(sway waybar rofi swaync swayosd swaylock swayidle foot alacritty zsh fastfetch btop
+              gtk-3.0 gtk-4.0 xdg-desktop-portal starship.toml mpd zed)
+
+install_dotfiles() {
+    step "Backing up existing configs"
+    local backed=false
+    for item in "${CONFIG_ITEMS[@]}"; do
+        if [[ -e "$HOME/.config/$item" ]]; then
+            run mkdir -p "$BACKUP_DIR/.config"
+            run cp -a "$HOME/.config/$item" "$BACKUP_DIR/.config/"
+            backed=true
+        fi
+    done
+    for f in .zshrc .bashrc; do
+        [[ -f "$HOME/$f" ]] && { run mkdir -p "$BACKUP_DIR"; run cp -a "$HOME/$f" "$BACKUP_DIR/"; backed=true; }
+    done
+    $backed && ok "Backup → $BACKUP_DIR" || info "Nothing to back up."
+
+    step "Installing configs, fonts & wallpapers"
+    run mkdir -p "$HOME/.config" "$HOME/.local/share/fonts" "$HOME/.fonts" \
+                 "$HOME/Pictures/Wallpapers" "$HOME/Pictures/Screenshots" "$HOME/Videos/Recordings"
+
+    for item in "${CONFIG_ITEMS[@]}"; do
+        [[ -e "$SCRIPT_DIR/.config/$item" ]] || continue
+        if [[ -d "$SCRIPT_DIR/.config/$item" ]]; then
+            run mkdir -p "$HOME/.config/$item"
+            run cp -a "$SCRIPT_DIR/.config/$item/." "$HOME/.config/$item/"
+        else
+            run cp -a "$SCRIPT_DIR/.config/$item" "$HOME/.config/$item"
+        fi
+    done
+    ok "Configs → ~/.config"
+
+    run chmod +x "$HOME"/.config/sway/scripts/*.sh "$HOME"/.config/waybar/scripts/*.sh
+    ok "Scripts marked executable"
+
+    # SwayFX extras only when SwayFX is the installed sway
+    if sway --version 2>/dev/null | grep -qi swayfx; then
+        run cp "$SCRIPT_DIR/.config/sway/extras/swayfx.conf" "$HOME/.config/sway/config.d/90-swayfx.conf"
+        ok "SwayFX detected → blur, shadows & rounded corners enabled"
+    else
+        run rm -f "$HOME/.config/sway/config.d/90-swayfx.conf"
+    fi
+
+    [[ -d "$SCRIPT_DIR/.local/share/fonts" ]] && run cp -a "$SCRIPT_DIR/.local/share/fonts/." "$HOME/.local/share/fonts/"
+    [[ -d "$SCRIPT_DIR/.fonts" ]] && run cp -a "$SCRIPT_DIR/.fonts/." "$HOME/.fonts/"
+    [[ -d "$SCRIPT_DIR/.local/share/flatpak" ]] && { run mkdir -p "$HOME/.local/share/flatpak"; run cp -a "$SCRIPT_DIR/.local/share/flatpak/." "$HOME/.local/share/flatpak/"; }
+    run cp -a "$SCRIPT_DIR/Pictures/Wallpapers/." "$HOME/Pictures/Wallpapers/"
+    command -v fc-cache >/dev/null 2>&1 && run fc-cache -f >/dev/null
+    ok "Fonts & wallpapers installed"
+
+    command -v xdg-user-dirs-update >/dev/null 2>&1 && run xdg-user-dirs-update
+}
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  4. Shell
+# ══════════════════════════════════════════════════════════════════════════════
 setup_shell() {
-    step "Shell Configuration (Bash, Zsh, Oh My Zsh & Oh My Posh)"
-
-    if confirm "Copy .bashrc and .zshrc to your home directory ($HOME)?" "Y"; then
-        cp "$SCRIPT_DIR/.bashrc" "$HOME/.bashrc"
-        cp "$SCRIPT_DIR/.zshrc" "$HOME/.zshrc"
-        success "Installed ~/.bashrc and ~/.zshrc"
+    step "Shell (zsh · fzf-tab · autosuggestions · syntax highlighting · starship)"
+    if confirm "Install the Crimson zsh config (~/.zshrc + ~/.config/zsh) and .bashrc? Old ones are in the backup." Y; then
+        if [[ ! -f "$HOME/.zshenv" ]]; then
+            run cp "$SCRIPT_DIR/.zshenv" "$HOME/.zshenv"
+        elif ! grep -q skip_global_compinit "$HOME/.zshenv"; then
+            if $DRY_RUN; then run "append skip_global_compinit=1 to ~/.zshenv"
+            else printf '\n# Crimson: ~/.config/zsh runs compinit itself\nskip_global_compinit=1\n' >> "$HOME/.zshenv"
+            fi
+        fi
+        run cp "$SCRIPT_DIR/.zshrc" "$HOME/.zshrc"
+        run cp "$SCRIPT_DIR/.bashrc" "$HOME/.bashrc"
+        ok "Shell configs installed"
     fi
 
-    if command -v zsh >/dev/null 2>&1; then
-        if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
-            if confirm "Install Oh My Zsh and zsh-autosuggestions / zsh-syntax-highlighting plugins?" "Y"; then
-                RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" || warn "Oh My Zsh installation skipped."
-            fi
-        fi
+    command -v zsh >/dev/null 2>&1 || { warn "zsh not installed; skipping."; return; }
 
-        if [[ -d "$HOME/.oh-my-zsh" ]]; then
-            local zsh_custom="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
-            if [[ ! -d "$zsh_custom/plugins/zsh-autosuggestions" ]]; then
-                info "Installing zsh-autosuggestions plugin..."
-                git clone --depth 1 https://github.com/zsh-users/zsh-autosuggestions "$zsh_custom/plugins/zsh-autosuggestions" 2>/dev/null || true
-            fi
-            if [[ ! -d "$zsh_custom/plugins/zsh-syntax-highlighting" ]]; then
-                info "Installing zsh-syntax-highlighting plugin..."
-                git clone --depth 1 https://github.com/zsh-users/zsh-syntax-highlighting.git "$zsh_custom/plugins/zsh-syntax-highlighting" 2>/dev/null || true
-            fi
-            success "Oh My Zsh plugins verified."
-        fi
+    # Plugins are cloned into ~/.local/share/zsh/plugins on first start;
+    # do it now so the first terminal opens instantly.
+    if command -v git >/dev/null 2>&1; then
+        info "Fetching zsh plugins…"
+        run zsh -i -c exit
+        ok "zsh plugins ready (update later with: zplug-update)"
+    fi
 
-        if ! command -v oh-my-posh >/dev/null 2>&1; then
-            if confirm "Install Oh My Posh prompt binary to ~/.local/bin?" "Y"; then
-                mkdir -p "$HOME/.local/bin"
-                curl -s https://ohmyposh.dev/install.sh | bash -s -- -d "$HOME/.local/bin" || warn "Could not download Oh My Posh."
-            fi
-        fi
+    [[ -d "$HOME/.oh-my-zsh" ]] && info "Oh My Zsh is no longer used; remove ~/.oh-my-zsh whenever you like."
 
-        if [[ "$SHELL" != *"zsh"* ]]; then
-            if confirm "Change your default login shell to Zsh?" "Y"; then
-                chsh -s "$(command -v zsh)" || warn "Could not change default shell automatically. Run: chsh -s $(command -v zsh)"
-            fi
-        fi
+    if [[ "${SHELL:-}" != *zsh ]] && confirm "Make zsh your login shell?" Y; then
+        run chsh -s "$(command -v zsh)" || warn "chsh failed; run: chsh -s $(command -v zsh)"
     fi
 }
 
-# ==============================================================================
-# 7. ROOT SYSTEM CONFIGURATIONS (_etc -> /etc and _usr -> /usr)
-# ==============================================================================
-setup_root_configs() {
-    step "System-Level Configurations (_etc -> /etc and _usr -> /usr)"
-    echo -e "  ${DIM}In this repository, '_etc' maps to '/etc' and '_usr' maps to '/usr'.${RESET}"
-
-    if [[ -d "$SCRIPT_DIR/_etc/lightdm" ]]; then
-        if confirm "Copy LightDM & GTK Greeter configuration (_etc/lightdm/* -> /etc/lightdm/)?" "Y"; then
-            sudo mkdir -p /etc/lightdm
-            sudo cp -r "$SCRIPT_DIR/_etc/lightdm/"* /etc/lightdm/
-            success "Copied LightDM configuration to /etc/lightdm/"
-        fi
+# ══════════════════════════════════════════════════════════════════════════════
+#  5. System files (_etc → /etc, _usr → /usr) & login manager
+# ══════════════════════════════════════════════════════════════════════════════
+# sys_install <mode> <src> <dst>: install a root-owned file, keeping a one-time
+# backup (<dst>.crimson-bak) of whatever was there before.
+sys_install() {
+    local mode="$1" src="$2" dst="$3"
+    if [[ -f "$dst" && ! -f "$dst.crimson-bak" ]] && ! cmp -s "$src" "$dst"; then
+        run sudo cp -a "$dst" "$dst.crimson-bak"
+        info "Backed up $dst → $dst.crimson-bak"
     fi
+    run sudo install -Dm"$mode" "$src" "$dst"
+}
 
-    if [[ -f "$SCRIPT_DIR/_etc/resolv.conf" ]]; then
-        if confirm "Copy custom DNS resolver config (_etc/resolv.conf -> /etc/resolv.conf)? (Recommended: N unless needed)" "N"; then
-            sudo cp "$SCRIPT_DIR/_etc/resolv.conf" /etc/resolv.conf
-            success "Copied /etc/resolv.conf"
-        fi
+setup_system() {
+    step "System files"
+    info "Repo folders starting with '_' map to the root filesystem: _etc → /etc, _usr → /usr"
+
+    sys_install 755 "$SCRIPT_DIR/_usr/local/bin/sway-run" /usr/local/bin/sway-run
+    sys_install 644 "$SCRIPT_DIR/_usr/share/wayland-sessions/sway-crimson.desktop" /usr/share/wayland-sessions/sway-crimson.desktop
+    sys_install 644 "$SCRIPT_DIR/Pictures/Wallpapers/crimson.png" /usr/share/backgrounds/crimson.png
+    ok "sway-run launcher + \"Sway (Crimson)\" session installed"
+
+    local current_dm=""
+    current_dm="$(systemctl show -p Id --value display-manager.service 2>/dev/null)"
+    current_dm="${current_dm%.service}"
+    info "Current login manager: ${current_dm:-none}"
+
+    local c
+    c="$(choose "Login screen" 1 \
+        "Keep ${current_dm:-current} — pick \"Sway (Crimson)\" from its session menu (safe)" \
+        "Switch to greetd + tuigreet — minimal red terminal login" \
+        "Skip")"
+
+    case "$c" in
+        1)
+            if [[ "$current_dm" == "lightdm" ]] && confirm "Apply the Crimson LightDM greeter theme?" Y; then
+                sys_install 644 "$SCRIPT_DIR/_etc/lightdm/lightdm-gtk-greeter.conf" /etc/lightdm/lightdm-gtk-greeter.conf
+                ok "LightDM greeter themed"
+            fi ;;
+        2)
+            case "$PM" in
+                apt)    install_list greetd tuigreet ;;
+                pacman) install_list greetd greetd-tuigreet ;;
+                dnf)    install_list greetd tuigreet ;;
+                *)      install_list greetd tuigreet ;;
+            esac
+            local guser="greeter"
+            id _greetd >/dev/null 2>&1 && guser="_greetd"
+            sys_install 644 "$SCRIPT_DIR/_etc/greetd/config.toml" /etc/greetd/config.toml
+            run sudo sed -i "s/^user = .*/user = \"$guser\"/" /etc/greetd/config.toml
+            run sudo mkdir -p /var/cache/tuigreet
+            run sudo chown "$guser:$guser" /var/cache/tuigreet
+            warn "This disables ${current_dm:-the current login manager} and boots into tuigreet next time."
+            if confirm "Switch the login manager to greetd now?" N; then
+                [[ -n "$current_dm" ]] && run sudo systemctl disable "$current_dm.service"
+                run sudo systemctl enable --force greetd.service
+                ok "greetd enabled (takes effect after reboot)"
+                info "To undo: sudo systemctl disable greetd && sudo systemctl enable ${current_dm:-lightdm}"
+            fi ;;
+        *) info "Login manager unchanged." ;;
+    esac
+
+    if [[ -f "$SCRIPT_DIR/_etc/resolv.conf" ]] && confirm "Copy custom DNS (_etc/resolv.conf → /etc/resolv.conf)? Usually not needed." N; then
+        sys_install 644 "$SCRIPT_DIR/_etc/resolv.conf" /etc/resolv.conf
     fi
-
-    if [[ -f "$SCRIPT_DIR/_usr/share/systemd/bootctl/arch.conf" ]]; then
-        if confirm "Copy systemd-boot template (_usr/share/systemd/bootctl/arch.conf -> /usr/share/systemd/bootctl/)?" "N"; then
-            sudo mkdir -p /usr/share/systemd/bootctl
-            sudo cp "$SCRIPT_DIR/_usr/share/systemd/bootctl/arch.conf" /usr/share/systemd/bootctl/arch.conf
-            success "Copied /usr/share/systemd/bootctl/arch.conf"
-        fi
+    if [[ -f "$SCRIPT_DIR/_usr/share/systemd/bootctl/arch.conf" ]] && confirm "Copy the systemd-boot template (_usr/share/systemd/bootctl/arch.conf)?" N; then
+        sys_install 644 "$SCRIPT_DIR/_usr/share/systemd/bootctl/arch.conf" /usr/share/systemd/bootctl/arch.conf
     fi
 }
 
-# ==============================================================================
-# 8. SYSTEM SERVICES & LIVE RELOAD
-# ==============================================================================
-finalize_setup() {
-    step "System Services & Session Finalization"
-
-    if command -v systemctl >/dev/null 2>&1; then
-        if confirm "Enable and start NetworkManager service?" "Y"; then
-            sudo systemctl enable --now NetworkManager.service 2>/dev/null || true
-            success "NetworkManager service enabled."
-        fi
-
-        if confirm "Enable LightDM display manager service on boot?" "N"; then
-            sudo systemctl enable lightdm.service 2>/dev/null || warn "Could not enable lightdm (another display manager may be active)."
-        fi
+setup_services() {
+    step "Services"
+    command -v systemctl >/dev/null 2>&1 || return
+    systemctl list-unit-files NetworkManager.service >/dev/null 2>&1 \
+        && run sudo systemctl enable --now NetworkManager.service && ok "NetworkManager enabled"
+    if systemctl list-unit-files bluetooth.service >/dev/null 2>&1 && confirm "Enable Bluetooth?" Y; then
+        run sudo systemctl enable --now bluetooth.service && ok "Bluetooth enabled"
     fi
-
-    if pgrep -x i3 >/dev/null 2>&1; then
-        if confirm "You are currently running i3. Reload i3 and Polybar now to apply changes?" "Y"; then
-            i3-msg restart >/dev/null 2>&1 || true
-            success "i3 reloaded in-place!"
-        fi
-    fi
-
-    echo -e "\n${GREEN}┌──────────────────────────────────────────────────────────────────────┐${RESET}"
-    echo -e "${GREEN}│  🎉 i3-tweaks Setup Completed Successfully!                          │${RESET}"
-    echo -e "${GREEN}└──────────────────────────────────────────────────────────────────────┘${RESET}"
-    echo -e "  ${BOLD}Quick Tips:${RESET}"
-    echo -e "  • Press ${CYAN}Mod + Enter${RESET} to launch Alacritty terminal (${CYAN}Mod + Shift + Enter${RESET} for floating)."
-    echo -e "  • Press ${CYAN}Mod + d${RESET} to open the Rofi Application Launcher."
-    echo -e "  • Press ${CYAN}Mod + c${RESET} to switch Polybar/Rofi themes, or ${CYAN}Mod + Shift + e${RESET} for Powermenu."
-    echo -e "  • Press ${CYAN}Mod + Shift + r${RESET} anytime inside i3 to restart i3 in-place."
-    if [[ -d "$BACKUP_DIR" ]]; then
-        echo -e "  • Previous configs were safely backed up to: ${YELLOW}${BACKUP_DIR}${RESET}"
-    fi
-    echo ""
 }
 
-# ==============================================================================
-# MAIN EXECUTION FLOW
-# ==============================================================================
+# ══════════════════════════════════════════════════════════════════════════════
+#  6. Main
+# ══════════════════════════════════════════════════════════════════════════════
+finish() {
+    printf '\n%s┌──────────────────────────────────────────────────────────────┐%s\n' "$R" "$X"
+    printf '%s│%s  %sCrimson is installed.%s                                       %s│%s\n' "$R" "$X" "$B$W" "$X" "$R" "$X"
+    printf '%s└──────────────────────────────────────────────────────────────┘%s\n' "$R" "$X"
+    cat <<EOF
+  ${R}›${X} Log out, choose ${B}Sway (Crimson)${X} on the login screen
+    (or run ${B}sway-run${X} from a TTY).
+  ${R}›${X} ${B}Super + /${X}        searchable list of every shortcut
+  ${R}›${X} ${B}Super + Enter${X}    terminal (foot) ${B}Super + d${X}  launcher
+  ${R}›${X} ${B}Super + \`${X}        drop-down terminal
+  ${R}›${X} ${B}Super + Shift + e${X} power menu    ${B}Super + x${X}  lock
+  ${R}›${X} Logs: ~/.local/state/crimson/{sway,waybar}.log
+EOF
+    [[ -d "$BACKUP_DIR" ]] && printf '  %s›%s Previous configs: %s%s%s\n' "$R" "$X" "$A" "$BACKUP_DIR" "$X"
+    if [[ -n "${SWAYSOCK:-}" ]] && ! $DRY_RUN; then
+        swaymsg reload >/dev/null 2>&1 && printf '  %s›%s Sway reloaded.\n' "$R" "$X"
+    fi
+    echo
+}
+
 main() {
-    print_banner
+    banner
     detect_distro
+    $DRY_RUN && warn "DRY RUN: nothing will be changed."
+    info "OS      : ${B}${DISTRO_NAME}${X} (${DISTRO_FAMILY}${PM:+, $PM})"
+    info "Source  : ${B}${SCRIPT_DIR}${X}"
 
-    info "Detected OS     : ${BOLD}${DISTRO_NAME}${RESET}"
-    info "Distro Family   : ${BOLD}${DISTRO_FAMILY}${RESET}"
-    info "Repository Path : ${BOLD}${SCRIPT_DIR}${RESET}"
-    echo ""
+    if [[ $EUID -eq 0 ]]; then err "Run as your normal user (sudo is used when needed)."; exit 1; fi
 
-    # 1. Package Installation
-    if confirm "Do you want to install required packages for ${DISTRO_NAME}?" "Y"; then
-        case "$DISTRO_FAMILY" in
-            arch)
-                install_arch_packages
-                ;;
-            debian)
-                install_debian_packages
-                ;;
-            fedora)
-                install_fedora_packages
-                ;;
-            suse)
-                install_suse_packages
-                ;;
-            void)
-                install_void_packages
-                ;;
-            *)
-                warn "Unsupported or unrecognized distribution family (${DISTRO_ID})."
-                echo -e "  Please choose a package manager compatible with your system:"
-                echo -e "    1) pacman (Arch / Manjaro)"
-                echo -e "    2) apt    (Ubuntu / Debian / Mint / Pop!_OS)"
-                echo -e "    3) dnf    (Fedora / RHEL)"
-                echo -e "    4) zypper (openSUSE)"
-                echo -e "    5) xbps   (Void Linux)"
-                echo -e "    6) Skip package installation"
-                echo -ne "${CYAN}[?]${RESET} Select option [1-6]: "
-                read -r pm_choice
-                case "$pm_choice" in
-                    1) install_arch_packages ;;
-                    2) install_debian_packages ;;
-                    3) install_fedora_packages ;;
-                    4) install_suse_packages ;;
-                    5) install_void_packages ;;
-                    *) info "Skipping package installation." ;;
-                esac
-                ;;
-        esac
-    else
-        info "Skipped package installation."
-    fi
-
-    # 2. Nordic GTK theme check
-    install_nordic_theme
-
-    # 3. Dotfiles & Fonts Setup
-    if confirm "Install i3, Polybar, Rofi, Alacritty, Picom, Conky configs and fonts?" "Y"; then
-        setup_dotfiles
-    else
-        info "Skipped dotfiles installation."
-    fi
-
-    # 4. Shell Setup
+    confirm "Install packages for ${DISTRO_NAME}?" Y && install_packages
+    confirm "Install the Crimson configs, fonts & wallpapers?" Y && install_dotfiles
     setup_shell
-
-    # 5. Root System Configs (_etc and _usr)
-    setup_root_configs
-
-    # 6. Finalize & Services
-    finalize_setup
+    confirm "Install system files (session launcher, login screen)? Needs sudo." Y && setup_system
+    setup_services
+    finish
 }
 
 main "$@"

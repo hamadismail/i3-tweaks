@@ -1,0 +1,158 @@
+/* ┌────────────────────────────────────────────────────────────────────────┐
+   │  Crimson · base theme (app launcher). Other menus @import this.        │
+   └────────────────────────────────────────────────────────────────────────┘ */
+
+* {
+    bg:        #0b0b0eF0;
+    bg-alt:    #111116;
+    surface:   #17171d;
+    border:    #2b1218;
+    muted:     #5c4f55;
+    subtle:    #8b7d83;
+    fg:        #e8e2e4;
+    red:       #ff2a4f;
+    red-dim:   #c4122f;
+    red-glow:  #ff2a4f22;
+    orange:    #ff6b35;
+
+    background-color: transparent;
+    text-color:       @fg;
+    spacing:          0;
+}
+
+window {
+    width:            620px;
+    location:         center;
+    anchor:           center;
+    background-color: @bg;
+    border:           1px;
+    border-color:     @red;
+    border-radius:    8px;
+    padding:          0;
+}
+
+mainbox {
+    children: [ inputbar, message, listview, mode-switcher ];
+    padding:  16px;
+    spacing:  12px;
+}
+
+/* ── prompt line:   apps ❯ query_ ────────────────────────────────────── */
+inputbar {
+    children:         [ prompt, textbox-prompt-colon, entry, num-filtered-rows, textbox-num-sep, num-rows ];
+    background-color: @bg-alt;
+    border:           0 0 2px 0;
+    border-color:     @red;
+    border-radius:    5px 5px 0 0;
+    padding:          10px 12px;
+    spacing:          8px;
+}
+
+prompt {
+    text-color: @red;
+    font:       "Iosevka Nerd Font ExtraBold 12";
+}
+
+textbox-prompt-colon {
+    str:        "❯";
+    expand:     false;
+    text-color: @red;
+}
+
+entry {
+    placeholder:       "type to search…";
+    placeholder-color: @muted;
+    cursor:            text;
+    text-color:        @fg;
+}
+
+num-filtered-rows, textbox-num-sep, num-rows {
+    text-color: @muted;
+    expand:     false;
+}
+textbox-num-sep { str: "/"; }
+
+message {
+    background-color: @surface;
+    border:           0 0 0 2px;
+    border-color:     @red-dim;
+    border-radius:    3px;
+    padding:          8px 12px;
+}
+textbox { text-color: @subtle; }
+
+/* ── results ─────────────────────────────────────────────────────────── */
+listview {
+    lines:        8;
+    columns:      1;
+    fixed-height: true;
+    dynamic:      true;
+    scrollbar:    true;
+    spacing:      2px;
+    cycle:        true;
+}
+
+scrollbar {
+    handle-width:     3px;
+    handle-color:     @red-dim;
+    background-color: @surface;
+    border-radius:    3px;
+}
+
+element {
+    padding:       8px 12px;
+    spacing:       12px;
+    border:        0 0 0 2px;
+    border-color:  transparent;
+    border-radius: 0 4px 4px 0;
+}
+
+element normal.normal,
+element alternate.normal { background-color: transparent; text-color: @fg; }
+
+element selected.normal {
+    background-color: @red-glow;
+    border-color:     @red;
+    text-color:       @red;
+}
+
+element normal.urgent, element alternate.urgent { text-color: @orange; }
+element selected.urgent { background-color: @orange; text-color: @bg-alt; }
+element normal.active, element alternate.active { text-color: @red; }
+element selected.active { background-color: @red; text-color: @bg-alt; }
+
+element-icon {
+    size:       1.4em;
+    cursor:     inherit;
+    text-color: inherit;
+}
+
+element-text {
+    vertical-align: 0.5;
+    cursor:         inherit;
+    text-color:     inherit;
+    highlight:      bold underline #ff2a4f;
+}
+
+/* ── mode tabs ───────────────────────────────────────────────────────── */
+mode-switcher { spacing: 6px; }
+
+button {
+    padding:          6px;
+    background-color: @surface;
+    border-radius:    4px;
+    text-color:       @muted;
+    cursor:           pointer;
+}
+button selected {
+    background-color: @red;
+    text-color:       @bg-alt;
+}
+
+error-message {
+    padding:          16px;
+    background-color: @bg;
+    border:           1px;
+    border-color:     @red;
+    border-radius:    8px;
+}

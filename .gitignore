@@ -1,0 +1,4 @@
+# Machine-specific sway overrides
+.config/sway/config.d/99-local.conf
+.config/sway/env
+.config/zsh/local.zsh

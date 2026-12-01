@@ -1,0 +1,23 @@
+/* Crimson · text menus (clipboard, windows, keybinds, emoji, wallpapers) */
+
+@import "crimson.rasi"
+
+window {
+    width: 760px;
+}
+
+mainbox {
+    children: [ inputbar, message, listview ];
+}
+
+listview {
+    lines: 12;
+}
+
+element {
+    padding: 6px 12px;
+}
+
+element-text {
+    font: "Iosevka Nerd Font 11";
+}

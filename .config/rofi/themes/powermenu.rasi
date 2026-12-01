@@ -1,0 +1,66 @@
+/* Crimson · power menu — one row of big glyph buttons */
+
+@import "crimson.rasi"
+
+window {
+    width:         560px;
+    border-radius: 10px;
+}
+
+mainbox {
+    children: [ inputbar, message, listview ];
+    padding:  20px;
+    spacing:  16px;
+}
+
+inputbar {
+    children:      [ prompt ];
+    border:        0;
+    border-radius: 5px;
+    padding:       10px 14px;
+}
+
+prompt {
+    text-color: @red;
+}
+
+message {
+    border:     0;
+    background-color: transparent;
+    padding:    0 2px;
+}
+
+listview {
+    columns:      5;
+    lines:        1;
+    spacing:      12px;
+    scrollbar:    false;
+    fixed-height: true;
+    layout:       vertical;
+    flow:         horizontal;
+}
+
+element {
+    padding:          22px 0;
+    border:           1px;
+    border-color:     @border;
+    border-radius:    8px;
+    background-color: @surface;
+}
+
+element normal.normal,
+element alternate.normal { background-color: @surface; }
+
+element selected.normal {
+    background-color: @red;
+    border-color:     @red;
+    text-color:       @bg-alt;
+}
+
+element-icon { enabled: false; }
+
+element-text {
+    font:             "Iosevka Nerd Font 26";
+    horizontal-align: 0.5;
+    vertical-align:   0.5;
+}

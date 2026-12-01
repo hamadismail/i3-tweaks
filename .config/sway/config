@@ -1,0 +1,30 @@
+#  ██████╗██████╗ ██╗███╗   ███╗███████╗ ██████╗ ███╗   ██╗
+# ██╔════╝██╔══██╗██║████╗ ████║██╔════╝██╔═══██╗████╗  ██║
+# ██║     ██████╔╝██║██╔████╔██║███████╗██║   ██║██╔██╗ ██║
+# ██║     ██╔══██╗██║██║╚██╔╝██║╚════██║██║   ██║██║╚██╗██║
+# ╚██████╗██║  ██║██║██║ ╚═╝ ██║███████║╚██████╔╝██║ ╚████║
+#  ╚═════╝╚═╝  ╚═╝╚═╝╚═╝     ╚═╝╚══════╝ ╚═════╝ ╚═╝  ╚═══╝
+#
+#  Sway (Wayland) configuration — "Crimson" red/black theme
+#  Author : Hamad Ismail (@hamadismail)
+#  Repo   : https://github.com/hamadismail/i3-tweaks
+#  Docs   : man 5 sway  |  https://github.com/swaywm/sway/wiki
+#
+#  This file only wires things together. Everything lives in config.d/,
+#  loaded in lexical order:
+#
+#    00-variables.conf   apps, paths, keys
+#    10-theme.conf       palette, borders, gaps, cursor
+#    20-input-output.conf keyboard, touchpad, monitors
+#    30-autostart.conf   daemons (bar, notifications, idle, clipboard…)
+#    40-keybinds.conf    every shortcut (Mod+/ shows a searchable list)
+#    50-modes.conf       resize / gaps / passthrough modes
+#    60-rules.conf       per-window rules
+#    90-swayfx.conf      (optional) blur, shadows, rounded corners — SwayFX only
+#
+#  Put machine-specific overrides in config.d/99-local.conf (git-ignored).
+
+# Distro snippets (systemd/dbus environment import on most distros)
+include /etc/sway/config.d/*
+
+include ~/.config/sway/config.d/*.conf

@@ -1,6 +1,7 @@
 [Context]
-filesystems=home;
+filesystems=home;xdg-config/gtk-3.0:ro;xdg-config/gtk-4.0:ro
 
 [Environment]
-GTK_THEME=Arc-Dark
+GTK_THEME=Adwaita:dark
 ICON_THEME=Papirus-Dark
+XCURSOR_THEME=Bibata-Modern-Classic
