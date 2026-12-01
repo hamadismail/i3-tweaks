@@ -274,7 +274,7 @@ install_packages() {
 #  3. Dotfiles
 # ══════════════════════════════════════════════════════════════════════════════
 CONFIG_ITEMS=(sway waybar rofi swaync swayosd swaylock swayidle foot alacritty zsh fastfetch btop
-              gtk-3.0 gtk-4.0 xdg-desktop-portal starship.toml mpd zed)
+              gtk-3.0 gtk-4.0 xdg-desktop-portal starship.toml mpd)
 
 install_dotfiles() {
     step "Backing up existing configs"
