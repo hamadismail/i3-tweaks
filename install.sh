@@ -403,21 +403,24 @@ setup_system() {
                 ok "LightDM greeter themed"
             fi ;;
         2)
-            case "$PM" in
-                apt)    install_list greetd tuigreet ;;
-                pacman) install_list greetd greetd-tuigreet ;;
-                dnf)    install_list greetd tuigreet ;;
-                *)      install_list greetd tuigreet ;;
-            esac
-            local guser="greeter"
-            id _greetd >/dev/null 2>&1 && guser="_greetd"
-            sys_install 644 "$SCRIPT_DIR/_etc/greetd/config.toml" /etc/greetd/config.toml
-            run sudo sed -i "s/^user = .*/user = \"$guser\"/" /etc/greetd/config.toml
-            run sudo mkdir -p /var/cache/tuigreet
-            run sudo chown "$guser:$guser" /var/cache/tuigreet
+            # Ask first. greetd's package tries to claim display-manager.service
+            # on install, which fails noisily while another login manager owns it,
+            # so the current one is disabled *before* greetd is installed.
             warn "This disables ${current_dm:-the current login manager} and boots into tuigreet next time."
-            if confirm "Switch the login manager to greetd now?" N; then
-                [[ -n "$current_dm" ]] && run sudo systemctl disable "$current_dm.service"
+            if ! confirm "Switch the login manager to greetd + tuigreet?" N; then
+                info "Login manager unchanged. Re-run the installer to switch later."
+            else
+                [[ -n "$current_dm" && "$current_dm" != "greetd" ]] && run sudo systemctl disable "$current_dm.service"
+                case "$PM" in
+                    pacman) install_list greetd greetd-tuigreet ;;
+                    *)      install_list greetd tuigreet ;;
+                esac
+                local guser="greeter"
+                id _greetd >/dev/null 2>&1 && guser="_greetd"
+                sys_install 644 "$SCRIPT_DIR/_etc/greetd/config.toml" /etc/greetd/config.toml
+                run sudo sed -i "s/^user = .*/user = \"$guser\"/" /etc/greetd/config.toml
+                run sudo mkdir -p /var/cache/tuigreet
+                run sudo chown "$guser:$guser" /var/cache/tuigreet
                 run sudo systemctl enable --force greetd.service
                 ok "greetd enabled (takes effect after reboot)"
                 info "To undo: sudo systemctl disable greetd && sudo systemctl enable ${current_dm:-lightdm}"
