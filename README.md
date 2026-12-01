@@ -234,6 +234,7 @@ cp ~/.config/sway/extras/swayfx.conf ~/.config/sway/config.d/90-swayfx.conf
 | `Super + b` · `Super + n` · `Super + Shift + b` | Browser · file manager · code editor |
 | `Super + Ctrl + Esc` | btop |
 | `Super + Shift + w` / `Super + Ctrl + w` | Wallpaper picker / random wallpaper |
+| `Super + o` | Display menu: scale (HiDPI) and resolution, saved per machine |
 
 ### Windows & layout
 
@@ -355,6 +356,7 @@ cp ~/.config/sway/extras/swayfx.conf ~/.config/sway/config.d/90-swayfx.conf
 | I want to… | Edit |
 | :-- | :-- |
 | Change apps (terminal, browser, editor) | `sway/config.d/00-variables.conf` (browser follows `xdg-settings` by default) |
+| Make everything bigger/smaller (HiDPI) | `Super + o` → pick a scale (1.25 or 1.5 suit most laptops). It's saved to `99-local.conf` |
 | Change keyboard layout, touchpad, monitors | `sway/config.d/20-input-output.conf` (`swaymsg -t get_outputs`, or use `wdisplays`) |
 | Machine-only overrides | create `sway/config.d/99-local.conf` (git-ignored) |
 | Extra env vars for the session | create `~/.config/sway/env` (sourced by `sway-run`) |
@@ -371,6 +373,13 @@ Waybar reloads its CSS when you save. For everything else press `Super + Shift +
 
 ## 🩺 Troubleshooting
 
+- **Everything is tiny on a laptop:** the panel is high-resolution and Sway starts at scale 1. Press `Super + o` and pick a scale, or put `output eDP-1 scale 1.5` in `~/.config/sway/config.d/99-local.conf`. Apps that look blurry after scaling are XWayland apps (see below).
+- **Brightness keys do nothing:**
+  1. Run `brightnessctl -l -c backlight` to list devices. The script uses the real panel (`intel_backlight`, `amdgpu_bl*`) rather than `acpi_video0`. Force one with `BACKLIGHT_DEVICE=name` in `~/.config/sway/env`.
+  2. If you get "permission denied", run `sudo usermod -aG video $USER`, then log out and back in. The installer does this for you.
+  3. Run `wev` and press the key to confirm Sway receives `XF86MonBrightnessUp`.
+- **"tuigreet not found" / login screen flickers:** Ubuntu 24.04 and Linux Mint 22 don't package tuigreet. Keep LightDM and pick **Sway (Crimson)** from its session menu. Back to LightDM: `sudo systemctl disable greetd && sudo systemctl enable lightdm`.
+- **Older distros (Ubuntu 24.04, Mint 22, Debian 12):** the installer skips packages your repos don't have and lists them as "Not in your repos, skipped". Without SwayOSD, volume and brightness use notification pop-ups instead.
 - **Logs:** `~/.local/state/crimson/sway.log` and `waybar.log`.
 - **Icons are boxes:** the Nerd Font is missing. Run `fc-list | grep -i "Iosevka Nerd"`, then `fc-cache -f`.
 - **NVIDIA (proprietary):** `sway-run` adds `--unsupported-gpu` and the usual env vars automatically. Use driver 555 or newer.

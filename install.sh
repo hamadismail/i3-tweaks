@@ -406,15 +406,27 @@ setup_system() {
             # Ask first. greetd's package tries to claim display-manager.service
             # on install, which fails noisily while another login manager owns it,
             # so the current one is disabled *before* greetd is installed.
-            warn "This disables ${current_dm:-the current login manager} and boots into tuigreet next time."
-            if ! confirm "Switch the login manager to greetd + tuigreet?" N; then
+            # The login manager greetd replaces (empty if greetd is already active)
+            local prev_dm="$current_dm"
+            [[ "$prev_dm" == "greetd" ]] && prev_dm=""
+            local tg_pkg="tuigreet"
+            [[ "$PM" == "pacman" ]] && tg_pkg="greetd-tuigreet"
+            if ! command -v tuigreet >/dev/null 2>&1 && ! pkg_available "$tg_pkg"; then
+                # e.g. Ubuntu 24.04 / Linux Mint 22 ship greetd but not tuigreet.
+                # Switching anyway leaves a login screen that can't start.
+                warn "tuigreet isn't packaged for ${DISTRO_NAME}. Keeping ${current_dm:-the current login manager}."
+                info "Pick \"Sway (Crimson)\" from its session menu instead."
+            elif ! { [[ -n "$prev_dm" ]] && warn "This disables $prev_dm and boots into tuigreet next time."
+                     confirm "Set up greetd + tuigreet as the login screen?" N; }; then
                 info "Login manager unchanged. Re-run the installer to switch later."
             else
-                [[ -n "$current_dm" && "$current_dm" != "greetd" ]] && run sudo systemctl disable "$current_dm.service"
-                case "$PM" in
-                    pacman) install_list greetd greetd-tuigreet ;;
-                    *)      install_list greetd tuigreet ;;
-                esac
+                [[ -n "$prev_dm" ]] && run sudo systemctl disable "$prev_dm.service"
+                install_list greetd "$tg_pkg"
+                if ! $DRY_RUN && ! command -v tuigreet >/dev/null 2>&1; then
+                    err "tuigreet failed to install. Restoring ${prev_dm:-the previous login manager}."
+                    [[ -n "$prev_dm" ]] && run sudo systemctl enable --force "$prev_dm.service"
+                    return 0
+                fi
                 local guser="greeter"
                 id _greetd >/dev/null 2>&1 && guser="_greetd"
                 sys_install 644 "$SCRIPT_DIR/_etc/greetd/config.toml" /etc/greetd/config.toml
@@ -430,7 +442,7 @@ setup_system() {
                 run sudo chown "$guser:$guser" /var/cache/tuigreet
                 run sudo systemctl enable --force greetd.service
                 ok "greetd enabled (takes effect after reboot)"
-                info "To undo: sudo systemctl disable greetd && sudo systemctl enable ${current_dm:-lightdm}"
+                info "To undo: sudo systemctl disable greetd && sudo systemctl enable ${prev_dm:-lightdm}"
             fi ;;
         *) info "Login manager unchanged." ;;
     esac
@@ -445,6 +457,13 @@ setup_system() {
 
 setup_services() {
     step "Services"
+
+    # Brightness keys: brightnessctl needs write access to the backlight,
+    # which its udev rule grants to the "video" group.
+    if compgen -G "/sys/class/backlight/*" >/dev/null && ! id -nG "$USER" | grep -qw video; then
+        run sudo usermod -aG video "$USER" && ok "Added $USER to the video group (brightness keys; log out and back in)"
+    fi
+
     command -v systemctl >/dev/null 2>&1 || return
     systemctl list-unit-files NetworkManager.service >/dev/null 2>&1 \
         && run sudo systemctl enable --now NetworkManager.service && ok "NetworkManager enabled"
