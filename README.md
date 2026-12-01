@@ -146,7 +146,8 @@ i3-tweaks/
 ├── .local/share/fonts/  .fonts/   # Iosevka Nerd Font & friends
 ├── Pictures/Wallpapers/           # crimson.png (default) + 004.png
 ├── .zshrc  .zshenv  .bashrc       # .zshrc just loads ~/.config/zsh/*.zsh
-└── install.sh
+├── install.sh                     # first-time setup
+└── update.sh                      # later updates: sync only what changed
 ```
 
 ---
@@ -172,6 +173,23 @@ The installer:
 5. Lets you either keep your login manager (with a Crimson LightDM theme) or switch to greetd + tuigreet.
 
 Then log out and pick **Sway (Crimson)**. Your old i3 session stays available as a fallback.
+
+### Updating (machines that already ran `install.sh`)
+
+```bash
+cd i3-tweaks
+./update.sh              # pull, sync what changed, reload Sway
+./update.sh --dry-run    # preview only
+```
+
+- **Pulls** the latest version and lists the new commits.
+- **Syncs only the files that changed since your last install or update.** It remembers the applied commit in `~/.local/state/crimson/installed-commit`. The first run on a machine installed before `update.sh` existed compares every file once.
+- **Backs up files you edited yourself** to `~/.config-backup/update-<date>/` before replacing them. Per-machine files are never touched: `sway/config.d/99-local.conf`, `sway/env` and `zsh/local.zsh`.
+- **Removes** files deleted from the repo, but only if you never edited them.
+- **Installs newly added packages**, and updates system files (`sway-run`, the session entry, your Crimson login screen) only when they changed. It asks before using sudo.
+- **Reloads** Sway, waybar and the notification center, then offers to update the zsh plugins.
+
+Other options: `--yes` (no questions, backups still made), `--no-pull`, `--no-packages`, `--full` (compare every file).
 
 ### Packages (Ubuntu 26.04; Debian 13 is similar)
 

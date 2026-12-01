@@ -23,7 +23,12 @@ BACKUP_DIR="$HOME/.config-backup/crimson-$(date +%Y%m%d-%H%M%S)"
 AUTO_YES=false
 DRY_RUN=false
 
-for arg in "$@"; do
+# When sourced (update.sh reuses the package lists and helpers below), skip
+# argument parsing and main.
+CRIMSON_SOURCED=false
+[[ "${BASH_SOURCE[0]}" != "$0" ]] && CRIMSON_SOURCED=true
+
+$CRIMSON_SOURCED || for arg in "$@"; do
     case "$arg" in
         -y|--yes)     AUTO_YES=true ;;
         -n|--dry-run) DRY_RUN=true ;;
@@ -498,12 +503,23 @@ finish() {
   ${R}›${X} ${B}Super + \`${X}        drop-down terminal
   ${R}›${X} ${B}Super + Shift + e${X} power menu    ${B}Super + x${X}  lock
   ${R}›${X} Logs: ~/.local/state/crimson/{sway,waybar}.log
+  ${R}›${X} Later updates: ${B}./update.sh${X} (pulls and syncs only what changed)
 EOF
     [[ -d "$BACKUP_DIR" ]] && printf '  %s›%s Previous configs: %s%s%s\n' "$R" "$X" "$A" "$BACKUP_DIR" "$X"
     if [[ -n "${SWAYSOCK:-}" ]] && ! $DRY_RUN; then
         swaymsg reload >/dev/null 2>&1 && printf '  %s›%s Sway reloaded.\n' "$R" "$X"
     fi
     echo
+}
+
+# Remember which commit was applied, so ./update.sh can sync only what changed.
+STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/crimson/installed-commit"
+record_installed_commit() {
+    $DRY_RUN && return 0
+    local rev
+    rev="$(git -C "$SCRIPT_DIR" rev-parse HEAD 2>/dev/null)" || return 0
+    mkdir -p "${STATE_FILE%/*}"
+    printf '%s\n' "$rev" > "$STATE_FILE"
 }
 
 main() {
@@ -516,11 +532,11 @@ main() {
     if [[ $EUID -eq 0 ]]; then err "Run as your normal user (sudo is used when needed)."; exit 1; fi
 
     confirm "Install packages for ${DISTRO_NAME}?" Y && install_packages
-    confirm "Install the Crimson configs, fonts & wallpapers?" Y && install_dotfiles
+    confirm "Install the Crimson configs, fonts & wallpapers?" Y && { install_dotfiles; record_installed_commit; }
     setup_shell
     confirm "Install system files (session launcher, login screen)? Needs sudo." Y && setup_system
     setup_services
     finish
 }
 
-main "$@"
+$CRIMSON_SOURCED || main "$@"
