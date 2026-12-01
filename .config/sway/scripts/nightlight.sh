@@ -17,7 +17,7 @@ case "${1:-toggle}" in
         if pgrep -x wlsunset >/dev/null; then
             printf '{"text":"%s","class":"on","tooltip":"Night light on (%sK)\\nClick to turn off"}\n' $'' "$temp"
         else
-            printf '{"text":"%s","class":"off","tooltip":"Night light off\\nClick to turn on"}\n' $''
+            echo '{"text":"","class":"off"}'   # hidden while off; toggle from settings
         fi
         exit 0 ;;
     *) echo "usage: nightlight.sh toggle|on|off|status" >&2; exit 1 ;;

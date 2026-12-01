@@ -520,6 +520,7 @@ record_installed_commit() {
     rev="$(git -C "$SCRIPT_DIR" rev-parse HEAD 2>/dev/null)" || return 0
     mkdir -p "${STATE_FILE%/*}"
     printf '%s\n' "$rev" > "$STATE_FILE"
+    printf '%s\n' "$SCRIPT_DIR" > "${STATE_FILE%/*}/repo"   # for settings → Update Crimson
 }
 
 main() {

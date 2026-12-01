@@ -23,8 +23,17 @@ confirm() {
     [[ "$ans" == "$yes" ]]
 }
 
-choice="$(printf '%s\n' "$lock" "$suspend" "$logout" "$reboot" "$shutdown" \
-    | rofi -dmenu -p "${USER}@${host}" -mesg "uptime :: ${up:-?}" -theme "$theme")" || exit 0
+# Direct action (waybar power drawer): powermenu.sh lock|suspend|logout|reboot|shutdown
+case "${1:-}" in
+    lock)     choice="$lock" ;;
+    suspend)  choice="$suspend" ;;
+    logout)   choice="$logout" ;;
+    reboot)   choice="$reboot" ;;
+    shutdown) choice="$shutdown" ;;
+    "")       choice="$(printf '%s\n' "$lock" "$suspend" "$logout" "$reboot" "$shutdown" \
+                  | rofi -dmenu -p "${USER}@${host}" -mesg "uptime :: ${up:-?}" -theme "$theme")" || exit 0 ;;
+    *)        echo "usage: powermenu.sh [lock|suspend|logout|reboot|shutdown]" >&2; exit 1 ;;
+esac
 
 case "$choice" in
     "$lock")     ~/.config/sway/scripts/lock.sh ;;

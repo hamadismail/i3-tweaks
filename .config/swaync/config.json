@@ -80,6 +80,7 @@
         { "label": "", "tooltip": "Record area",     "command": "sh -c 'swaync-client -cp; sleep 0.4; ~/.config/sway/scripts/record.sh area'" },
         { "label": "", "tooltip": "Color picker",    "command": "sh -c 'swaync-client -cp; sleep 0.4; ~/.config/sway/scripts/colorpicker.sh'" },
         { "label": "", "tooltip": "Lock",            "command": "sh -c 'swaync-client -cp; ~/.config/sway/scripts/lock.sh'" },
+        { "label": "", "tooltip": "All settings",    "command": "sh -c 'swaync-client -cp; ~/.config/sway/scripts/settings.sh'" },
         { "label": "", "tooltip": "Power menu",      "command": "sh -c 'swaync-client -cp; ~/.config/sway/scripts/powermenu.sh'" }
       ]
     }

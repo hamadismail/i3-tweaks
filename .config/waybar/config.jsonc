@@ -1,18 +1,22 @@
 // ┌──────────────────────────────────────────────────────────────────────────┐
-// │  Waybar · "Crimson"                                                      │
+// │  Waybar · "Crimson"  ·  one floating bar, left / center / right          │
 // │  Author : Hamad Ismail (@hamadismail)                                    │
 // │  Docs   : https://github.com/Alexays/Waybar/wiki                         │
-// │  Icons are Nerd Font glyphs (Private Use Area). If you see boxes, the    │
-// │  font is missing: fc-list | grep -i "Iosevka Nerd"                       │
+// │                                                                          │
+// │  [ logo  workspaces  window ]   [ clock  media ]   [ status  ⚙  ⏻ ]      │
+// │                                                                          │
+// │  Hover to open the drawers: CPU → RAM/temp/disk · ‹ → tray · ⏻ → power   │
+// │  Icons are Nerd Font glyphs; if you see boxes the font is missing:       │
+// │  fc-list | grep -i "Iosevka Nerd"                                        │
 // └──────────────────────────────────────────────────────────────────────────┘
 {
   "layer": "top",
   "position": "top",
-  "height": 34,
-  "margin-top": 6,
-  "margin-left": 8,
-  "margin-right": 8,
-  "spacing": 4,
+  "height": 38,
+  "margin-top": 8,
+  "margin-left": 10,
+  "margin-right": 10,
+  "spacing": 2,
   "reload_style_on_change": true,
 
   "modules-left": [
@@ -22,26 +26,30 @@
     "sway/scratchpad",
     "sway/window"
   ],
-  "modules-center": ["clock"],
+  "modules-center": [
+    "clock",
+    "custom/media"
+  ],
   "modules-right": [
-    "custom/media",
     "custom/recorder",
+    "custom/nightlight",
+    "idle_inhibitor",
+    "custom/updates",
     "group/hardware",
     "network",
     "pulseaudio",
     "backlight",
     "battery",
-    "custom/updates",
-    "group/toggles",
-    "tray",
+    "group/tray",
     "custom/notification",
-    "custom/power"
+    "custom/settings",
+    "group/power"
   ],
 
-  // ─── Left ────────────────────────────────────────────────────────────────
+  // ═══ Left island ═══════════════════════════════════════════════════════════
   "custom/logo": {
     "format": "",
-    "tooltip-format": "launcher  ·  right-click: keybindings",
+    "tooltip-format": "Apps  ·  right-click: keyboard shortcuts",
     "on-click": "~/.config/sway/scripts/launcher.sh",
     "on-click-right": "~/.config/sway/scripts/keybinds.sh"
   },
@@ -70,7 +78,7 @@
   },
 
   "sway/mode": {
-    "format": " {}",
+    "format": "  {}",
     "tooltip": false
   },
 
@@ -85,7 +93,7 @@
 
   "sway/window": {
     "format": "{title}",
-    "max-length": 48,
+    "max-length": 46,
     "icon": false,
     "rewrite": {
       "(.*) [-—] Google Chrome": "  $1",
@@ -100,12 +108,13 @@
     }
   },
 
-  // ─── Center ──────────────────────────────────────────────────────────────
+  // ═══ Center island ═════════════════════════════════════════════════════════
   "clock": {
     "interval": 1,
-    "format": "{:%H:%M:%S}",
-    "format-alt": "{:%a %d %b %Y  ·  %H:%M}",
-    "tooltip-format": "<tt>{calendar}</tt>",
+    "format": "<span color='#ff2a4f'></span>  {:%H:%M<span color='#5c4f55'>:%S</span>}",
+    "format-alt": "<span color='#ff2a4f'></span>  {:%a %d %b %Y}",
+    "tooltip-format": "<tt>{calendar}</tt>\n<span color='#5c4f55'>left: date · right: year view · middle: timezone</span>",
+    "on-click-middle": "~/.config/sway/scripts/timezone.sh",
     "calendar": {
       "mode": "month",
       "mode-mon-col": 3,
@@ -116,10 +125,9 @@
         "days":     "<span color='#e8e2e4'>{}</span>",
         "weeks":    "<span color='#5c4f55'>W{}</span>",
         "weekdays": "<span color='#ff6b35'><b>{}</b></span>",
-        "today":    "<span background='#ff2a4f' color='#0b0b0e'><b>{}</b></span>"
+        "today":    "<span background='#ff2a4f' color='#0b0b0e'><b> {} </b></span>"
       }
     },
-    "on-click-middle": "~/.config/sway/scripts/timezone.sh",
     "actions": {
       "on-click-right": "mode",
       "on-scroll-up": "shift_up",
@@ -127,12 +135,11 @@
     }
   },
 
-  // ─── Right ───────────────────────────────────────────────────────────────
   "custom/media": {
     "exec": "~/.config/waybar/scripts/media.sh",
     "return-type": "json",
     "interval": 2,
-    "max-length": 42,
+    "max-length": 40,
     "escape": true,
     "on-click": "~/.config/waybar/scripts/media.sh toggle",
     "on-click-right": "~/.config/waybar/scripts/media.sh next",
@@ -141,6 +148,8 @@
     "on-scroll-down": "~/.config/waybar/scripts/media.sh prev"
   },
 
+  // ═══ Right island ══════════════════════════════════════════════════════════
+  // Status pills that only appear when they matter
   "custom/recorder": {
     "exec": "~/.config/sway/scripts/record.sh status",
     "return-type": "json",
@@ -149,15 +158,44 @@
     "on-click": "~/.config/sway/scripts/record.sh area"
   },
 
+  "custom/nightlight": {
+    "exec": "~/.config/sway/scripts/nightlight.sh status",
+    "return-type": "json",
+    "interval": 30,
+    "signal": 9,
+    "on-click": "~/.config/sway/scripts/nightlight.sh toggle"
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": { "activated": "", "deactivated": "" },
+    "tooltip-format-activated": "Caffeine ON: screen stays awake (click to turn off)",
+    "tooltip-format-deactivated": "Caffeine off: click to keep the screen awake"
+  },
+
+  "custom/updates": {
+    "exec": "~/.config/waybar/scripts/updates.sh",
+    "return-type": "json",
+    "interval": 3600,
+    "signal": 10,
+    "on-click": "~/.config/sway/scripts/term.sh --float ~/.config/waybar/scripts/updates.sh run"
+  },
+
+  // Hardware drawer: CPU always visible, hover to reveal RAM / temp / disk
   "group/hardware": {
-    "orientation": "horizontal",
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 300,
+      "transition-left-to-right": false,
+      "children-class": "hw-child"
+    },
     "modules": ["cpu", "memory", "temperature", "disk"]
   },
 
   "cpu": {
     "interval": 3,
     "format": "<span color='#ff2a4f'></span> {usage:2}%",
-    "tooltip-format": "CPU {usage}%  ·  load {load}",
+    "tooltip-format": "CPU {usage}%  ·  load {load}\nhover: RAM · temp · disk  ·  click: btop",
     "states": { "warning": 70, "critical": 90 },
     "on-click": "~/.config/sway/scripts/term.sh --float btop"
   },
@@ -193,26 +231,26 @@
     "format-linked": "<span color='#ff6b35'></span> no ip",
     "format-disconnected": "<span color='#ff6b35'></span> offline",
     "format-alt": "<span color='#ff2a4f'></span> {essid} {signalStrength}%",
-    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname}  {ipaddr}/{cidr}\n▼ {bandwidthDownBits}  ▲ {bandwidthUpBits}",
-    "tooltip-format-ethernet": "{ifname}  {ipaddr}/{cidr}\n▼ {bandwidthDownBits}  ▲ {bandwidthUpBits}",
-    "tooltip-format-disconnected": "Disconnected",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname}  {ipaddr}/{cidr}\n▼ {bandwidthDownBits}  ▲ {bandwidthUpBits}\nclick: name ⇄ speed · right: Wi-Fi menu",
+    "tooltip-format-ethernet": "{ifname}  {ipaddr}/{cidr}\n▼ {bandwidthDownBits}  ▲ {bandwidthUpBits}\nright-click: network menu",
+    "tooltip-format-disconnected": "Disconnected · right-click: network menu",
     "on-click-right": "~/.config/sway/scripts/term.sh --float nmtui"
   },
 
   "pulseaudio": {
     "scroll-step": 5,
     "max-volume": 150,
-    "format": "<span color='#ff2a4f'>{icon}</span> {volume}% {format_source}",
-    "format-bluetooth": "<span color='#ff2a4f'>{icon}</span> {volume}% {format_source}",
-    "format-muted": "<span color='#ff6b35'></span> mute {format_source}",
+    "format": "<span color='#ff2a4f'>{icon}</span> {volume}%{format_source}",
+    "format-bluetooth": "<span color='#ff2a4f'></span> {volume}%{format_source}",
+    "format-muted": "<span color='#ff6b35'></span> mute{format_source}",
     "format-source": "",
-    "format-source-muted": "<span color='#ff6b35'></span>",
+    "format-source-muted": " <span color='#ff6b35'></span>",
     "format-icons": {
       "headphone": "",
       "headset": "",
       "default": ["", "", ""]
     },
-    "tooltip-format": "{desc}  ·  {volume}%",
+    "tooltip-format": "{desc} · {volume}%\nscroll: volume · right: mute · middle: mic",
     "on-click": "pavucontrol",
     "on-click-right": "~/.config/sway/scripts/volume.sh mute",
     "on-click-middle": "~/.config/sway/scripts/volume.sh mic",
@@ -223,7 +261,7 @@
   "backlight": {
     "format": "<span color='#ff2a4f'>{icon}</span> {percent}%",
     "format-icons": ["", ""],
-    "tooltip-format": "Brightness {percent}%",
+    "tooltip-format": "Brightness {percent}% · scroll to change",
     "on-scroll-up": "~/.config/sway/scripts/brightness.sh up",
     "on-scroll-down": "~/.config/sway/scripts/brightness.sh down"
   },
@@ -239,32 +277,20 @@
     "tooltip-format": "{timeTo}  ·  {power:.1f} W"
   },
 
-  "custom/updates": {
-    "exec": "~/.config/waybar/scripts/updates.sh",
-    "return-type": "json",
-    "interval": 3600,
-    "signal": 10,
-    "on-click": "~/.config/sway/scripts/term.sh --float ~/.config/waybar/scripts/updates.sh run"
+  // Tray drawer: hover the arrow to reveal app icons
+  "group/tray": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 300,
+      "transition-left-to-right": false,
+      "children-class": "tray-child"
+    },
+    "modules": ["custom/tray-toggle", "tray"]
   },
 
-  "group/toggles": {
-    "orientation": "horizontal",
-    "modules": ["custom/nightlight", "idle_inhibitor"]
-  },
-
-  "custom/nightlight": {
-    "exec": "~/.config/sway/scripts/nightlight.sh status",
-    "return-type": "json",
-    "interval": 30,
-    "signal": 9,
-    "on-click": "~/.config/sway/scripts/nightlight.sh toggle"
-  },
-
-  "idle_inhibitor": {
-    "format": "{icon}",
-    "format-icons": { "activated": "", "deactivated": "" },
-    "tooltip-format-activated": "Caffeine ON: screen stays awake",
-    "tooltip-format-deactivated": "Caffeine off"
+  "custom/tray-toggle": {
+    "format": "",
+    "tooltip-format": "Tray: hover to show app icons"
   },
 
   "tray": {
@@ -274,7 +300,8 @@
   },
 
   "custom/notification": {
-    "tooltip": false,
+    "tooltip": true,
+    "tooltip-format": "Notifications · right-click: do not disturb",
     "format": "{icon}",
     "format-icons": {
       "notification": "<span foreground='#ff2a4f'><sup>●</sup></span>",
@@ -294,10 +321,32 @@
     "escape": true
   },
 
+  "custom/settings": {
+    "format": "",
+    "tooltip-format": "Settings (Super + ,)",
+    "on-click": "~/.config/sway/scripts/settings.sh",
+    "on-click-right": "swaync-client -t -sw"
+  },
+
+  // Power drawer: hover ⏻ to reveal lock / suspend / log out / reboot / shut down
+  "group/power": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 300,
+      "transition-left-to-right": false,
+      "children-class": "power-child"
+    },
+    "modules": ["custom/power", "custom/lock", "custom/suspend", "custom/logout", "custom/reboot", "custom/shutdown"]
+  },
+
   "custom/power": {
     "format": "",
-    "tooltip-format": "power menu",
-    "on-click": "~/.config/sway/scripts/powermenu.sh",
-    "on-click-right": "~/.config/sway/scripts/lock.sh"
-  }
+    "tooltip-format": "Power menu · hover for quick actions",
+    "on-click": "~/.config/sway/scripts/powermenu.sh"
+  },
+  "custom/lock":     { "format": "", "tooltip-format": "Lock",          "on-click": "~/.config/sway/scripts/powermenu.sh lock" },
+  "custom/suspend":  { "format": "", "tooltip-format": "Suspend",       "on-click": "~/.config/sway/scripts/powermenu.sh suspend" },
+  "custom/logout":   { "format": "", "tooltip-format": "Log out (asks first)",   "on-click": "~/.config/sway/scripts/powermenu.sh logout" },
+  "custom/reboot":   { "format": "", "tooltip-format": "Reboot (asks first)",    "on-click": "~/.config/sway/scripts/powermenu.sh reboot" },
+  "custom/shutdown": { "format": "", "tooltip-format": "Shut down (asks first)", "on-click": "~/.config/sway/scripts/powermenu.sh shutdown" }
 }

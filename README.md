@@ -39,16 +39,13 @@ By **Hamad Ismail ([@hamadismail](https://github.com/hamadismail))**. This repo 
 
 - **Native Wayland.** Sway 1.9+, with no X server except XWayland for legacy apps. Electron (VS Code, Chrome, Discord), Firefox, Qt and Java apps are set up to run natively through `sway-run`.
 - **Modular sway config.** `config.d/` is split into variables, theme, input/output, autostart, keybinds, modes and rules. Machine-specific tweaks go in a git-ignored `99-local.conf`.
-- **Waybar** in a floating "chip" style:
-  - workspace icons, sway mode and scratchpad count
-  - window title with app icons
-  - clock with a calendar tooltip
-  - universal now-playing (any MPRIS player, or any app playing audio), with click and scroll controls
-  - CPU, RAM, temperature and disk
-  - live ▼▲ network speed
-  - volume (mic shown when muted), brightness, battery
-  - pending updates (apt / pacman+AUR / dnf / flatpak)
-  - night-light and caffeine toggles, tray, notification bell, power button
+- **Waybar** as three floating islands on a transparent bar:
+  - **left:** launcher, workspace icons, sway mode, scratchpad count, window title with app icons
+  - **center:** clock (calendar tooltip, middle-click for the timezone menu) and universal now-playing (any MPRIS player, or any app playing audio)
+  - **right:** live ▼▲ network speed, volume (mic shown when muted), brightness, battery, notification bell, ⚙ settings and ⏻ power
+  - **drawers that open on hover:** CPU reveals RAM, temperature and disk; `‹` reveals the tray; ⏻ reveals lock, suspend, log out, reboot and shut down (the last three ask first)
+  - **status pills only when they matter:** recording timer, night light, caffeine, pending updates
+- **Settings hub** (⚙ on the bar, `Super + ,`, or the notification panel): one searchable menu for wallpaper, display scale, monitor layout, GTK theme, night light, timezone, time sync, power profile, input method, updates, Wi-Fi, Bluetooth, audio, do not disturb, config files, logs and more. Each entry shows its current state.
 - **Searchable keybinding cheatsheet** (`Super + /`). Built from comments in the sway config, so it never goes stale. Pressing Enter runs the selected action.
 - **Rofi 2 menus:** app launcher, run, window switcher (all workspaces), clipboard history with delete and wipe, emoji picker, wallpaper picker with thumbnails, power menu with confirmation.
 - **Capture tools:**
@@ -253,6 +250,7 @@ cp ~/.config/sway/extras/swayfx.conf ~/.config/sway/config.d/90-swayfx.conf
 | `Super + Ctrl + Esc` | btop |
 | `Super + Shift + w` / `Super + Ctrl + w` | Wallpaper picker / random wallpaper |
 | `Super + o` | Display menu: scale (HiDPI) and resolution, saved per machine |
+| `Super + ,` | Settings hub: every tweak in one menu |
 | `Super + Ctrl + t` | Timezone menu: search any city, or auto-detect from your location |
 
 ### Windows & layout
@@ -321,13 +319,15 @@ cp ~/.config/sway/extras/swayfx.conf ~/.config/sway/config.d/90-swayfx.conf
 | Logo | launcher | cheatsheet | | |
 | Clock | date format | calendar mode | timezone menu | months |
 | Media | play/pause | next | previous | next / previous |
-| CPU / RAM | btop | | | |
+| CPU (hover: RAM · temp · disk) | btop | | | |
 | Network | toggle speed ↔ SSID | nmtui | | |
 | Volume | pavucontrol | mute | mic mute | volume |
 | Brightness | | | | brightness |
 | Updates | upgrade in terminal | | | |
 | Bell | notification center | DND | | |
-| Power | power menu | lock | | |
+| ⚙ Settings | settings hub | notification center | | |
+| `‹` (hover) | reveals tray icons | | | |
+| ⏻ Power (hover: quick actions) | power menu | | | |
 
 ---
 
