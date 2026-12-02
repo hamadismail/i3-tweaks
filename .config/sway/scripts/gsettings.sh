@@ -43,6 +43,10 @@ set_key enable-animations   true
 # No minimize/maximize buttons in a tiling WM
 gsettings set org.gnome.desktop.wm.preferences button-layout ':' 2>/dev/null
 
+# No Bluetooth icon in the bar: blueman-applet keeps running (pairing prompts,
+# auto-connect) but without its tray icon. Bluetooth lives in the settings hub.
+gsettings set org.blueman.general plugin-list "['!StatusIcon', '!StatusNotifierItem']" 2>/dev/null
+
 # Keep sway's cursor in sync if the preferred one is missing
 [[ "$cursor_theme" != "Bibata-Modern-Classic" ]] && swaymsg "seat seat0 xcursor_theme $cursor_theme 24" >/dev/null 2>&1
 exit 0

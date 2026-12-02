@@ -5,7 +5,7 @@
 // │                                                                          │
 // │  [ logo  workspaces  window ]   [ clock  media ]   [ status  ⚙  ⏻ ]      │
 // │                                                                          │
-// │  Hover to open the drawers: CPU → RAM/temp/disk · ‹ → tray               │
+// │  Hover to open the drawers: CPU → RAM/temp/disk                          │
 // │  Icons are Nerd Font glyphs; if you see boxes the font is missing:       │
 // │  fc-list | grep -i "Iosevka Nerd"                                        │
 // └──────────────────────────────────────────────────────────────────────────┘
@@ -282,20 +282,12 @@
     "tooltip-format": "{timeTo}  ·  {power:.1f} W"
   },
 
-  // Tray drawer: hover the arrow to reveal app icons
+  // Tray: always visible. It used to sit in a hover drawer, but waybar 0.9.x
+  // closes a drawer as soon as the pointer moves onto a tray icon (each icon
+  // is its own widget), so Bluetooth / network icons couldn't be clicked.
   "group/systray": {
     "orientation": "inherit",
-    "drawer": {
-      "transition-duration": 300,
-      "transition-left-to-right": false,
-      "children-class": "tray-child"
-    },
-    "modules": ["custom/tray-toggle", "tray"]
-  },
-
-  "custom/tray-toggle": {
-    "format": "",
-    "tooltip-format": "Tray: hover to show app icons"
+    "modules": ["tray"]
   },
 
   "tray": {

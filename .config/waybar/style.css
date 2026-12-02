@@ -63,7 +63,7 @@ tooltip label {
 #battery,
 #custom-updates,
 #toggles,
-#systray,
+#tray,
 #custom-notification,
 #custom-settings,
 #mode,
@@ -79,16 +79,19 @@ tooltip label {
 /* modules living inside a chip (drawers, toggles) */
 #cpu, #memory, #temperature, #disk,
 #custom-nightlight, #idle_inhibitor,
-#custom-tray-toggle, #tray {
+#custom-tray-toggle {
     padding: 0 6px;
     background: transparent;
 }
 
-#hardware, #toggles, #systray { padding: 0 4px; }
+#hardware, #toggles { padding: 0 4px; }
+#tray { padding: 0 8px; }
+/* no tray apps running: hide the chip instead of showing an empty box */
+#tray.empty { padding: 0; margin: 0; border: none; background: transparent; }
 
 #clock:hover, #custom-media:hover, #hardware:hover, #network:hover,
 #pulseaudio:hover, #backlight:hover, #battery:hover, #custom-updates:hover,
-#toggles:hover, #systray:hover, #custom-notification:hover, #custom-settings:hover {
+#toggles:hover, #tray:hover, #custom-notification:hover, #custom-settings:hover {
     border-color: alpha(@red, 0.55);
     background: @overlay;
 }
@@ -214,8 +217,7 @@ window#waybar.empty #window {
 #idle_inhibitor.deactivated { color: @muted; }
 #idle_inhibitor.activated   { color: @red; }
 
-/* tray drawer: ‹ in the chip, app icons slide out on hover */
-#custom-tray-toggle { color: @muted; }
+/* tray: always visible inside its chip */
 #tray > .passive         { -gtk-icon-effect: dim; }
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
