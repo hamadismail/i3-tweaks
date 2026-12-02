@@ -2,6 +2,11 @@
 # Crimson · apply GTK / libadwaita appearance on Wayland.
 # GTK apps on Wayland read these from gsettings, not from settings.ini.
 
+# X11/XWayland apps: text size (Xft.dpi) chosen in the display menu (Super+o)
+if [[ -f "$HOME/.Xresources" && -n "${DISPLAY:-}" ]] && command -v xrdb >/dev/null 2>&1; then
+    xrdb -merge "$HOME/.Xresources"
+fi
+
 command -v gsettings >/dev/null 2>&1 || exit 0
 
 schema="org.gnome.desktop.interface"

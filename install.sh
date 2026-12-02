@@ -120,7 +120,7 @@ detect_distro() {
 # ══════════════════════════════════════════════════════════════════════════════
 PKGS_DEBIAN=(
     # compositor & session
-    sway swaybg swayidle swaylock xwayland
+    sway swaybg swayidle swaylock xwayland x11-xserver-utils
     waybar sway-notification-center swayosd
     rofi rofimoji wtype
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils libgtk-3-bin
@@ -142,7 +142,7 @@ PKGS_DEBIAN=(
 )
 
 PKGS_ARCH=(
-    sway swaybg swayidle swaylock xorg-xwayland
+    sway swaybg swayidle swaylock xorg-xwayland xorg-xrdb
     waybar swaync swayosd
     rofi rofimoji wtype
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils gtk3
@@ -161,7 +161,7 @@ PKGS_ARCH=(
 PKGS_ARCH_AUR=(bibata-cursor-theme-bin)
 
 PKGS_FEDORA=(
-    sway swaybg swayidle swaylock xorg-x11-server-Xwayland
+    sway swaybg swayidle swaylock xorg-x11-server-Xwayland xrdb
     waybar SwayNotificationCenter swayosd
     rofi-wayland rofimoji wtype
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils gtk3

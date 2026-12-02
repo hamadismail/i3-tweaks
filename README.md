@@ -250,7 +250,7 @@ cp ~/.config/sway/extras/swayfx.conf ~/.config/sway/config.d/90-swayfx.conf
 | `Super + b` · `Super + n` · `Super + Shift + b` | Browser · file manager · code editor |
 | `Super + Ctrl + Esc` | btop |
 | `Super + Shift + w` / `Super + Ctrl + w` | Wallpaper picker / random wallpaper |
-| `Super + o` | Display menu: scale (HiDPI) and resolution, saved per machine |
+| `Super + o` | Display menu: text size (crisp), scale (HiDPI) and resolution, saved per machine |
 | `Super + ,` | Settings hub: every tweak in one menu |
 | `Super + Ctrl + t` | Timezone menu: search any city, or auto-detect from your location |
 
@@ -377,7 +377,8 @@ cp ~/.config/sway/extras/swayfx.conf ~/.config/sway/config.d/90-swayfx.conf
 | :-- | :-- |
 | Change apps (terminal, browser, editor) | `sway/config.d/00-variables.conf` (browser follows `xdg-settings` by default) |
 | Change the timezone | `Super + Ctrl + t` or middle-click the clock. It's system-wide and asks for your password once (no terminal needed) |
-| Make everything bigger/smaller (HiDPI) | `Super + o` → pick a scale (1.25 or 1.5 suit most laptops). It's saved to `99-local.conf` |
+| Make everything bigger (normal-DPI screen, e.g. 1366×768 / 1080p desktop) | `Super + o` → **text 125%**. Apps draw larger natively and stay sharp, like i3. Then set Chrome's page zoom and VS Code's `window.zoomLevel` as the notification says |
+| Make everything bigger (high-DPI laptop panel) | `Super + o` → scale 1.25 / 1.5. It's saved to `99-local.conf` |
 | Change keyboard layout, touchpad, monitors | `sway/config.d/20-input-output.conf` (`swaymsg -t get_outputs`, or use `wdisplays`) |
 | Machine-only overrides | create `sway/config.d/99-local.conf` (git-ignored) |
 | Extra env vars for the session | create `~/.config/sway/env` (sourced by `sway-run`) |
@@ -396,6 +397,7 @@ Waybar reloads its CSS when you save. For everything else press `Super + Shift +
 
 ## 🩺 Troubleshooting
 
+- **Blurry at scale 1.25 on a normal screen:** fractional scaling resamples pixels, which shows on low/medium-DPI screens. Use scale 1 and `Super + o` → **text 125%** instead: GTK text scaling + `Xft.dpi` make apps draw larger natively, the way X11/i3 did.
 - **Everything is tiny on a laptop:** the panel is high-resolution and Sway starts at scale 1. Press `Super + o` and pick a scale, or put `output eDP-1 scale 1.5` in `~/.config/sway/config.d/99-local.conf`. Apps that look blurry after scaling are XWayland apps (see below).
 - **Brightness keys do nothing:**
   1. Run `brightnessctl -l -c backlight` to list devices. The script uses the real panel (`intel_backlight`, `amdgpu_bl*`) rather than `acpi_video0`. Force one with `BACKLIGHT_DEVICE=name` in `~/.config/sway/env`.
