@@ -1,0 +1,7 @@
+{
+  // Every .css file in this repo is GTK CSS (waybar, swaync, swayosd, GTK3/4):
+  // @define-color, @named-colors and alpha() are valid there but unknown to
+  // VS Code's web-CSS validator, which reports ~150 false errors per file.
+  "css.validate": false,
+  "css.lint.unknownAtRules": "ignore"
+}
