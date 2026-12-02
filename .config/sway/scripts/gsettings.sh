@@ -22,6 +22,16 @@ set_key cursor-size         24
 set_key color-scheme        "prefer-dark"
 set_key accent-color        "red"
 set_key monospace-font-name "Iosevka Nerd Font 11"
+
+# Interface font (Chrome's tabs & menus, GTK apps). Pick the best screen font
+# installed; a stale value like "Bitstream Vera Sans" renders soft at small sizes.
+for ui in "Inter" "Adwaita Sans" "Ubuntu Sans" "Noto Sans" "Cantarell"; do
+    if fc-list "$ui" family 2>/dev/null | grep -q .; then
+        set_key font-name          "$ui 11"
+        set_key document-font-name "$ui 11"
+        break
+    fi
+done
 set_key font-antialiasing   "rgba"
 set_key enable-animations   true
 

@@ -137,7 +137,7 @@ PKGS_DEBIAN=(
     zsh git curl wget unzip fontconfig ibus
     # look & feel
     papirus-icon-theme bibata-cursor-theme adwaita-icon-theme gnome-themes-extra
-    fonts-jetbrains-mono fonts-noto-color-emoji fonts-font-awesome
+    fonts-inter fonts-jetbrains-mono fonts-noto-color-emoji fonts-font-awesome
     nwg-look wdisplays qt6-wayland qtwayland5
 )
 
@@ -155,7 +155,7 @@ PKGS_ARCH=(
     btop fastfetch starship eza bat fd fzf zoxide ripgrep jq libnotify pacman-contrib
     zsh git curl wget unzip fontconfig ibus
     papirus-icon-theme adwaita-icon-theme gnome-themes-extra
-    ttf-iosevka-nerd ttf-jetbrains-mono-nerd noto-fonts-emoji ttf-font-awesome
+    inter-font ttf-iosevka-nerd ttf-jetbrains-mono ttf-jetbrains-mono-nerd noto-fonts-emoji ttf-font-awesome
     nwg-look wdisplays qt5-wayland qt6-wayland
 )
 PKGS_ARCH_AUR=(bibata-cursor-theme-bin)
@@ -173,7 +173,7 @@ PKGS_FEDORA=(
     foot alacritty thunar file-roller imv mpv
     btop fastfetch eza bat fd-find fzf zoxide ripgrep jq libnotify
     zsh git curl wget unzip fontconfig ibus
-    papirus-icon-theme adwaita-icon-theme jetbrains-mono-fonts google-noto-emoji-fonts fontawesome-fonts-all
+    papirus-icon-theme adwaita-icon-theme rsms-inter-fonts jetbrains-mono-fonts google-noto-emoji-fonts fontawesome-fonts-all
     nwg-look wdisplays qt5-qtwayland qt6-qtwayland
 )
 
@@ -184,7 +184,7 @@ PKGS_SUSE=(
     pipewire pipewire-pulseaudio wireplumber pavucontrol brightnessctl playerctl wlsunset autotiling
     NetworkManager NetworkManager-applet blueman
     foot alacritty thunar file-roller imv mpv btop fastfetch starship eza bat fd fzf zoxide ripgrep jq libnotify-tools
-    zsh git curl wget unzip fontconfig ibus papirus-icon-theme jetbrains-mono-fonts noto-coloremoji-fonts nwg-look wdisplays
+    zsh git curl wget unzip fontconfig ibus papirus-icon-theme inter-fonts jetbrains-mono-fonts noto-coloremoji-fonts nwg-look wdisplays
 )
 
 PKGS_VOID=(
@@ -194,7 +194,7 @@ PKGS_VOID=(
     pipewire wireplumber pavucontrol brightnessctl playerctl wlsunset autotiling
     NetworkManager network-manager-applet blueman
     foot alacritty Thunar file-roller imv mpv btop fastfetch starship eza bat fd fzf zoxide ripgrep jq libnotify
-    zsh git curl wget unzip fontconfig ibus papirus-icon-theme font-awesome6 noto-fonts-emoji nwg-look wdisplays
+    zsh git curl wget unzip fontconfig ibus papirus-icon-theme font-inter font-awesome6 noto-fonts-emoji nwg-look wdisplays
 )
 
 pkg_available() {
@@ -279,7 +279,7 @@ install_packages() {
 #  3. Dotfiles
 # ══════════════════════════════════════════════════════════════════════════════
 CONFIG_ITEMS=(sway waybar rofi swaync swayosd swaylock swayidle foot alacritty zsh fastfetch btop
-              gtk-3.0 gtk-4.0 xdg-desktop-portal starship.toml mpd)
+              gtk-3.0 gtk-4.0 fontconfig xdg-desktop-portal starship.toml mpd)
 
 install_dotfiles() {
     step "Backing up existing configs"

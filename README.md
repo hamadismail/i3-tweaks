@@ -385,6 +385,7 @@ cp ~/.config/sway/extras/swayfx.conf ~/.config/sway/config.d/90-swayfx.conf
 | Add a binding to the cheatsheet | put `#> Category \| Description` on the line above the `bindsym` |
 | Shell aliases, env vars, tokens | `~/.config/zsh/local.zsh` (git-ignored, loaded last) |
 | Terminal font / opacity / colors | `~/.config/foot/foot.ini` |
+| Interface & web font (Inter), text sharpness | `~/.config/fontconfig/fonts.conf` (all apps); the session sets the GTK/Chrome UI font to the best installed of Inter, Adwaita Sans, Ubuntu Sans, Noto Sans |
 | Night-light warmth | `NIGHTLIGHT_TEMP=3500` in `~/.config/sway/env` |
 | Wallpapers | five motivational Crimson designs are included (DISCIPLINE, the loop, no excuses, SHIP IT., wake·build·repeat). Pick with `Super + Shift + w` or randomize with `Super + Ctrl + w`. Add your own images to `~/Pictures/Wallpapers` |
 | Wallpaper text / resolution | edit the lines in `tools/make-wallpapers.py`, then `python3 tools/make-wallpapers.py 1920 1200` (any size) |
