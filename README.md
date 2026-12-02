@@ -132,15 +132,15 @@ i3-tweaks/
 │   ├── gtk-3.0/  gtk-4.0/         # Adwaita-dark + crimson accent overrides
 │   ├── xdg-desktop-portal/        # screen sharing via wlr, file pickers via GTK
 │   ├── starship.toml              # prompt
-│   ├── mpd/  zed/                 # unchanged
+│   ├── fontconfig/fonts.conf      # Inter as UI font, sharp text rendering for every app
+│   ├── mpd/                       # music player daemon config
 ├── _etc/
 │   ├── greetd/config.toml         # optional tuigreet login
 │   └── lightdm/                   # crimson LightDM greeter
 ├── _usr/
 │   ├── local/bin/sway-run         # session launcher (Wayland env, NVIDIA/VM detection, logs)
-│   ├── share/wayland-sessions/    # "Sway (Crimson)" login-screen entry
-│   └── share/systemd/bootctl/     # systemd-boot template (unchanged)
-├── .local/share/fonts/  .fonts/   # Iosevka Nerd Font & friends
+│   └── share/wayland-sessions/    # "Sway (Crimson)" login-screen entry
+├── .local/share/fonts/  .fonts/   # Iosevka Nerd Font + free coding fonts
 ├── Pictures/Wallpapers/           # 5 motivational designs (crimson.png is the default) + 004.png
 ├── tools/make-wallpapers.py       # regenerates them: your own lines, any resolution
 ├── .zshrc  .zshenv  .bashrc       # .zshrc just loads ~/.config/zsh/*.zsh
@@ -194,11 +194,11 @@ Other options: `--yes` (no questions, backups still made), `--no-pull`, `--no-pa
 ```bash
 sudo apt install sway swaybg swayidle swaylock xwayland waybar sway-notification-center swayosd \
   rofi rofimoji wtype grim slurp swappy wf-recorder wl-clipboard cliphist hyprpicker imagemagick \
-  xdg-desktop-portal-wlr xdg-desktop-portal-gtk policykit-1-gnome gnome-keyring \
+  xdg-desktop-portal-wlr xdg-desktop-portal-gtk mate-polkit gnome-keyring x11-xserver-utils \
   pipewire-pulse wireplumber pavucontrol brightnessctl playerctl wlsunset autotiling \
   network-manager-gnome blueman foot alacritty thunar imv mpv btop fastfetch starship \
   eza bat fd-find fzf zoxide ripgrep jq libnotify-bin zsh \
-  papirus-icon-theme bibata-cursor-theme fonts-noto-color-emoji nwg-look wdisplays
+  papirus-icon-theme bibata-cursor-theme fonts-inter fonts-noto-color-emoji nwg-look wdisplays
 # optional terminal login:  sudo apt install greetd tuigreet
 ```
 
@@ -207,11 +207,11 @@ sudo apt install sway swaybg swayidle swaylock xwayland waybar sway-notification
 ```bash
 sudo pacman -S --needed sway swaybg swayidle swaylock xorg-xwayland waybar swaync swayosd \
   rofi rofimoji wtype grim slurp swappy wf-recorder wl-clipboard cliphist hyprpicker imagemagick \
-  xdg-desktop-portal-wlr xdg-desktop-portal-gtk polkit-gnome gnome-keyring \
+  xdg-desktop-portal-wlr xdg-desktop-portal-gtk mate-polkit gnome-keyring xorg-xrdb \
   pipewire-pulse wireplumber pavucontrol brightnessctl playerctl wlsunset autotiling \
   network-manager-applet blueman foot alacritty thunar imv mpv btop fastfetch starship \
   eza bat fd fzf zoxide ripgrep jq libnotify pacman-contrib zsh \
-  papirus-icon-theme ttf-iosevka-nerd noto-fonts-emoji nwg-look wdisplays
+  papirus-icon-theme inter-font ttf-iosevka-nerd noto-fonts-emoji nwg-look wdisplays
 yay -S bibata-cursor-theme-bin        # optional: swayfx (eye candy), greetd-tuigreet (login)
 ```
 

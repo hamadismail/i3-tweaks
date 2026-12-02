@@ -2,3 +2,7 @@
 .config/sway/config.d/99-local.conf
 .config/sway/env
 .config/zsh/local.zsh
+
+# Runtime / generated files
+.mpd/
+__pycache__/

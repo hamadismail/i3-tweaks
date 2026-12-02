@@ -107,7 +107,6 @@ home_target() {
     local p="$1" item
     case "$p" in
         .config/sway/config.d/99-local.conf|.config/sway/env|.config/zsh/local.zsh) return ;;
-        .config/zed/*) return ;;                       # editor settings: yours, not ours
         .zshrc|.zshenv|.bashrc) echo "$HOME/$p"; return ;;
         .local/share/fonts/*|.fonts/*|.local/share/flatpak/overrides/*|Pictures/Wallpapers/*)
             echo "$HOME/$p"; return ;;
@@ -169,6 +168,11 @@ for entry in "${changes[@]}"; do
 
     if [[ "$status" == D ]]; then
         [[ -e "$dst" ]] || continue
+        # Fonts and wallpapers are yours once installed: dropping them from the
+        # repo must never delete them from a machine. Only configs are removed.
+        case "$path" in
+            .fonts/*|.local/share/fonts/*|Pictures/*) continue ;;
+        esac
         if same_as_base "$path" "$dst"; then
             run rm -f -- "$dst"; n_del=$((n_del + 1))
             printf '  %s-%s %s\n' "$R" "$X" "${dst/#$HOME/\~}"

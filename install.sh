@@ -124,7 +124,7 @@ PKGS_DEBIAN=(
     waybar sway-notification-center swayosd
     rofi rofimoji wtype
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils libgtk-3-bin
-    mate-polkit policykit-1-gnome gnome-keyring dex
+    mate-polkit gnome-keyring dex
     # capture & clipboard
     grim slurp swappy wf-recorder wl-clipboard cliphist hyprpicker imagemagick
     # hardware & media
@@ -146,7 +146,7 @@ PKGS_ARCH=(
     waybar swaync swayosd
     rofi rofimoji wtype
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils gtk3
-    mate-polkit polkit-gnome gnome-keyring dex
+    mate-polkit gnome-keyring dex
     grim slurp swappy wf-recorder wl-clipboard cliphist hyprpicker imagemagick
     pipewire pipewire-pulse wireplumber pavucontrol
     brightnessctl playerctl wlsunset autotiling
@@ -165,7 +165,7 @@ PKGS_FEDORA=(
     waybar SwayNotificationCenter swayosd
     rofi-wayland rofimoji wtype
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils gtk3
-    mate-polkit polkit-gnome gnome-keyring dex-autostart
+    mate-polkit gnome-keyring dex-autostart
     grim slurp swappy wf-recorder wl-clipboard cliphist ImageMagick
     pipewire pipewire-pulseaudio wireplumber pavucontrol
     brightnessctl playerctl wlsunset autotiling
@@ -179,7 +179,7 @@ PKGS_FEDORA=(
 
 PKGS_SUSE=(
     sway swaybg swayidle swaylock xwayland waybar SwayNotificationCenter rofi-wayland wtype
-    xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils polkit-gnome gnome-keyring
+    xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils mate-polkit gnome-keyring
     grim slurp swappy wf-recorder wl-clipboard cliphist ImageMagick
     pipewire pipewire-pulseaudio wireplumber pavucontrol brightnessctl playerctl wlsunset autotiling
     NetworkManager NetworkManager-applet blueman
@@ -189,7 +189,7 @@ PKGS_SUSE=(
 
 PKGS_VOID=(
     sway swaybg swayidle swaylock xorg-server-xwayland Waybar SwayNotificationCenter rofi rofimoji wtype
-    xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils polkit-gnome gnome-keyring
+    xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs xdg-utils mate-polkit gnome-keyring
     grim slurp swappy wf-recorder wl-clipboard cliphist ImageMagick
     pipewire wireplumber pavucontrol brightnessctl playerctl wlsunset autotiling
     NetworkManager network-manager-applet blueman
@@ -451,13 +451,6 @@ setup_system() {
             fi ;;
         *) info "Login manager unchanged." ;;
     esac
-
-    if [[ -f "$SCRIPT_DIR/_etc/resolv.conf" ]] && confirm "Copy custom DNS (_etc/resolv.conf → /etc/resolv.conf)? Usually not needed." N; then
-        sys_install 644 "$SCRIPT_DIR/_etc/resolv.conf" /etc/resolv.conf
-    fi
-    if [[ -f "$SCRIPT_DIR/_usr/share/systemd/bootctl/arch.conf" ]] && confirm "Copy the systemd-boot template (_usr/share/systemd/bootctl/arch.conf)?" N; then
-        sys_install 644 "$SCRIPT_DIR/_usr/share/systemd/bootctl/arch.conf" /usr/share/systemd/bootctl/arch.conf
-    fi
 }
 
 setup_services() {
