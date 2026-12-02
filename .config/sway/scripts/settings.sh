@@ -57,7 +57,7 @@ menu_main() {
     sec "connectivity"
     row network    $'' "Wi-Fi & network"            "networks · wired"
     have nm-connection-editor && row netadv $'' "Network connections (advanced)"
-    have blueman-manager      && row bt     $'' "Bluetooth"
+    have bluetoothctl        && row bt     $'' "Bluetooth"            "devices · pair"
     have pavucontrol          && row audio  $'' "Audio devices & volume"
 
     sec "notifications"
@@ -129,7 +129,7 @@ case "$id" in
 
     network)   exec "$S/network.sh" ;;
     netadv)    exec nm-connection-editor ;;
-    bt)        exec blueman-manager ;;
+    bt)        exec "$S/bluetooth.sh" ;;
     audio)     exec pavucontrol ;;
 
     dnd)       swaync-client -d -sw >/dev/null ;;

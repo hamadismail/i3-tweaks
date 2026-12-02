@@ -73,7 +73,7 @@
     "buttons-grid": {
       "actions": [
         { "label": "", "tooltip": "Wi-Fi & wired networks", "command": "sh -c 'swaync-client -cp; ~/.config/sway/scripts/network.sh'" },
-        { "label": "", "tooltip": "Bluetooth",       "command": "blueman-manager" },
+        { "label": "", "tooltip": "Bluetooth devices", "command": "sh -c 'swaync-client -cp; ~/.config/sway/scripts/bluetooth.sh'" },
         { "label": "", "tooltip": "Audio mixer",     "command": "pavucontrol" },
         { "label": "", "tooltip": "Night light",     "command": "sh -c '~/.config/sway/scripts/nightlight.sh toggle'" },
         { "label": "", "tooltip": "Screenshot area", "command": "sh -c 'swaync-client -cp; sleep 0.4; ~/.config/sway/scripts/screenshot.sh area'" },
