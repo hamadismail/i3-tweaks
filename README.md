@@ -43,7 +43,7 @@ By **Hamad Ismail ([@hamadismail](https://github.com/hamadismail))**. This repo 
   - **left:** launcher, workspace icons, sway mode, scratchpad count, window title with app icons
   - **center:** clock (calendar tooltip, middle-click for the timezone menu) and universal now-playing (any MPRIS player, or any app playing audio)
   - **right:** live ▼▲ network speed, volume (mic shown when muted), brightness, battery, notification bell, ⚙ settings and ⏻ power
-  - **drawers that open on hover:** CPU reveals RAM, temperature and disk; `‹` reveals the tray; ⏻ reveals lock, suspend, log out, reboot and shut down (the last three ask first)
+  - **drawers that open on hover:** CPU reveals RAM, temperature and disk; `‹` reveals the tray
   - **status pills only when they matter:** recording timer, night light, caffeine, pending updates
 - **Settings hub** (⚙ on the bar, `Super + ,`, or the notification panel): one searchable menu for wallpaper, display scale, monitor layout, GTK theme, night light, timezone, time sync, power profile, input method, updates, Wi-Fi, Bluetooth, audio, do not disturb, config files, logs and more. Each entry shows its current state.
 - **Searchable keybinding cheatsheet** (`Super + /`). Built from comments in the sway config, so it never goes stale. Pressing Enter runs the selected action.
@@ -328,7 +328,7 @@ cp ~/.config/sway/extras/swayfx.conf ~/.config/sway/config.d/90-swayfx.conf
 | Bell | notification center | DND | | |
 | ⚙ Settings | settings hub | notification center | | |
 | `‹` (hover) | reveals tray icons | | | |
-| ⏻ Power (hover: quick actions) | power menu | | | |
+| ⏻ Power | power menu | lock | | |
 
 ---
 

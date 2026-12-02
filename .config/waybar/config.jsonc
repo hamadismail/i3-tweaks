@@ -5,7 +5,7 @@
 // │                                                                          │
 // │  [ logo  workspaces  window ]   [ clock  media ]   [ status  ⚙  ⏻ ]      │
 // │                                                                          │
-// │  Hover to open the drawers: CPU → RAM/temp/disk · ‹ → tray · ⏻ → power   │
+// │  Hover to open the drawers: CPU → RAM/temp/disk · ‹ → tray               │
 // │  Icons are Nerd Font glyphs; if you see boxes the font is missing:       │
 // │  fc-list | grep -i "Iosevka Nerd"                                        │
 // └──────────────────────────────────────────────────────────────────────────┘
@@ -42,7 +42,7 @@
     "group/systray",
     "custom/notification",
     "custom/settings",
-    "group/power"
+    "custom/power"
   ],
 
   // ═══ Left island ═══════════════════════════════════════════════════════════
@@ -333,25 +333,11 @@
     "on-click-right": "swaync-client -t -sw"
   },
 
-  // Power drawer: hover ⏻ to reveal lock / suspend / log out / reboot / shut down
-  "group/power": {
-    "orientation": "inherit",
-    "drawer": {
-      "transition-duration": 300,
-      "transition-left-to-right": false,
-      "children-class": "power-child"
-    },
-    "modules": ["custom/power", "custom/lock", "custom/suspend", "custom/logout", "custom/reboot", "custom/shutdown"]
-  },
-
   "custom/power": {
     "format": "",
-    "tooltip-format": "Power menu · hover for quick actions",
-    "on-click": "~/.config/sway/scripts/powermenu.sh"
-  },
-  "custom/lock":     { "format": "", "tooltip-format": "Lock",          "on-click": "~/.config/sway/scripts/powermenu.sh lock" },
-  "custom/suspend":  { "format": "", "tooltip-format": "Suspend",       "on-click": "~/.config/sway/scripts/powermenu.sh suspend" },
-  "custom/logout":   { "format": "", "tooltip-format": "Log out (asks first)",   "on-click": "~/.config/sway/scripts/powermenu.sh logout" },
-  "custom/reboot":   { "format": "", "tooltip-format": "Reboot (asks first)",    "on-click": "~/.config/sway/scripts/powermenu.sh reboot" },
-  "custom/shutdown": { "format": "", "tooltip-format": "Shut down (asks first)", "on-click": "~/.config/sway/scripts/powermenu.sh shutdown" }
+    "tooltip-format": "Power menu · right-click: lock",
+    "on-click": "~/.config/sway/scripts/powermenu.sh",
+    "on-click-right": "~/.config/sway/scripts/lock.sh"
+  }
+
 }

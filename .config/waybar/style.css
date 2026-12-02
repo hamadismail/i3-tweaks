@@ -232,35 +232,18 @@ window#waybar.empty #window {
 #custom-settings     { color: @fg; padding: 0 11px; }
 #custom-settings:hover { color: @red; }
 
-/* power drawer: red-outlined chip; quick actions slide out on hover */
-#power {
+#custom-power {
+    color: @red;
     background: @surface;
     border: 1px solid alpha(@red, 0.45);
     border-radius: 5px;
-    margin: 5px 5px 5px 2px;
-}
-#custom-power {
-    color: @red;
     padding: 0 12px 0 11px;
-    border-radius: 4px;
+    margin: 5px 5px 5px 2px;
 }
 #custom-power:hover {
     color: @bg;
     background: @red;
     box-shadow: 0 0 10px alpha(@red, 0.6);
-}
-.power-child {
-    color: @subtle;
-    padding: 0 9px;
-    border-radius: 4px;
-}
-#custom-lock:hover, #custom-suspend:hover, #custom-logout:hover {
-    color: @fg;
-    background: alpha(@red, 0.12);
-}
-#custom-reboot:hover, #custom-shutdown:hover {
-    color: @bg;
-    background: @red;
 }
 
 /* ─── Animations ─────────────────────────────────────────────────────── */
