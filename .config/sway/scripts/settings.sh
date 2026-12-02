@@ -69,6 +69,7 @@ menu_main() {
     row keys       $'' "Keyboard shortcuts"         "Super + /"
     row configs    $'' "Edit config files"          "submenu"
     row reload     $'' "Reload Sway"
+    row xwayland   $'\uf06e' "Which apps are blurry?"     "XWayland check"
     row info       $'' "System info"                "fastfetch"
     row logs       $'' "Session logs"
     row shots      $'' "Screenshots folder"
@@ -139,6 +140,7 @@ case "$id" in
     configs)   exec "$0" configs ;;
     reload)    exec swaymsg reload ;;
     info)      term_hold "fastfetch" ;;
+    xwayland)  term_hold "$S/xwayland-check.sh" ;;
     logs)      exec "$S/term.sh" --float less +F "$STATE/sway.log" ;;
     shots)     exec xdg-open "$(xdg-user-dir PICTURES 2>/dev/null || echo "$HOME/Pictures")/Screenshots" ;;
     power)     exec "$S/powermenu.sh" ;;

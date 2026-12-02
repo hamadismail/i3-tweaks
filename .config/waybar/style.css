@@ -1,5 +1,6 @@
 /* ┌────────────────────────────────────────────────────────────────────────┐
-   │  Waybar · "Crimson" — three floating islands, neon red on black        │
+   │  Waybar · "Crimson" — neon red on black, terminal aesthetics          │
+   │  One floating bar; every module sits in its own bordered chip.         │
    │  GTK3 CSS. Saved changes apply live (reload_style_on_change).          │
    └────────────────────────────────────────────────────────────────────────┘ */
 
@@ -25,87 +26,118 @@
     min-height: 0;
     border: none;
     border-radius: 0;
-    box-shadow: none;
-    text-shadow: none;
 }
 
-/* ─── One floating bar with a single border around all three sections ─── */
+/* ─── Bar ─────────────────────────────────────────────────────────────── */
 window#waybar {
-    background: alpha(@bg, 0.92);
+    background: alpha(@bg, 0.88);
     color: @fg;
     border: 1px solid alpha(@red, 0.30);
-    border-radius: 10px;
+    border-radius: 8px;
 }
+
 window#waybar.hidden { opacity: 0.2; }
 
-.modules-left,
-.modules-center,
-.modules-right {
-    background: transparent;
-    padding: 0;
-}
-
-/* every module: compact pill with a hover glow */
-#custom-logo, #workspaces, #mode, #scratchpad, #window,
-#clock, #custom-media,
-#custom-recorder, #custom-nightlight, #idle_inhibitor, #custom-updates,
-#cpu, #memory, #temperature, #disk,
-#network, #pulseaudio, #backlight, #battery,
-#custom-tray-toggle, #tray, #custom-notification, #custom-settings,
-#custom-power, #custom-lock, #custom-suspend, #custom-logout, #custom-reboot, #custom-shutdown {
-    padding: 0 9px;
-    margin: 4px 0;
-    border-radius: 7px;
-    background: transparent;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-#cpu:hover, #memory:hover, #temperature:hover, #disk:hover,
-#network:hover, #pulseaudio:hover, #backlight:hover, #battery:hover,
-#custom-media:hover, #custom-updates:hover, #custom-tray-toggle:hover,
-#custom-notification:hover, #custom-settings:hover, #idle_inhibitor:hover {
-    background: alpha(@red, 0.10);
-}
+/* Keep a gap around the center section, so a growing right side (e.g. the
+   open hardware drawer) never presses its chips against the clock. */
+.modules-center { margin: 0 6px; }
 
 tooltip {
     background: @bg_alt;
     border: 1px solid @red_dim;
-    border-radius: 8px;
+    border-radius: 6px;
 }
 tooltip label {
     color: @fg;
     padding: 4px 6px;
 }
 
-/* ═══ Left island ═══════════════════════════════════════════════════════ */
+/* ─── Shared "chip" look ─────────────────────────────────────────────── */
+#clock,
+#custom-media,
+#custom-recorder,
+#hardware,
+#network,
+#pulseaudio,
+#backlight,
+#battery,
+#custom-updates,
+#toggles,
+#systray,
+#custom-notification,
+#custom-settings,
+#mode,
+#scratchpad,
+#window {
+    background: @surface;
+    border: 1px solid @border;
+    border-radius: 5px;
+    margin: 5px 0;
+    padding: 0 10px;
+}
+
+/* modules living inside a chip (drawers, toggles) */
+#cpu, #memory, #temperature, #disk,
+#custom-nightlight, #idle_inhibitor,
+#custom-tray-toggle, #tray {
+    padding: 0 6px;
+    background: transparent;
+}
+
+#hardware, #toggles, #systray { padding: 0 4px; }
+
+#clock:hover, #custom-media:hover, #hardware:hover, #network:hover,
+#pulseaudio:hover, #backlight:hover, #battery:hover, #custom-updates:hover,
+#toggles:hover, #systray:hover, #custom-notification:hover, #custom-settings:hover {
+    border-color: alpha(@red, 0.55);
+    background: @overlay;
+}
+
+/* ─── Left ───────────────────────────────────────────────────────────── */
 #custom-logo {
     color: @bg;
     background: @red;
     font-size: 16px;
-    padding: 0 13px 0 12px;
-    margin: 0;
-    border-radius: 9px 0 0 9px;   /* flush with the island's left edge */
+    padding: 0 12px 0 11px;
+    margin: 5px 2px 5px 5px;
+    border-radius: 5px;
 }
 #custom-logo:hover { background: @fg; }
 
-#workspaces { padding: 0 4px; margin: 4px 2px 4px 4px; }
+#workspaces {
+    margin: 5px 0;
+    padding: 0 2px;
+    background: @surface;
+    border: 1px solid @border;
+    border-radius: 5px;
+}
 
 #workspaces button {
     color: @muted;
-    padding: 0 9px;
-    margin: 0 1px;
-    border-radius: 7px;
+    padding: 0 8px;
+    margin: 3px 1px;
+    border-radius: 4px;
     background: transparent;
-    transition: all 0.2s ease;
+    box-shadow: none;
+    text-shadow: none;
+    transition: all 0.15s ease;
 }
-#workspaces button.persistent { color: alpha(@muted, 0.55); }
-#workspaces button:hover      { color: @fg; background: alpha(@red, 0.12); }
-#workspaces button.visible    { color: @subtle; }
+
+#workspaces button.persistent { color: alpha(@muted, 0.6); }
+
+#workspaces button:hover {
+    color: @fg;
+    background: alpha(@red, 0.12);
+}
+
+#workspaces button.visible { color: @subtle; }
+
 #workspaces button.focused {
     color: @bg;
     background: @red;
-    box-shadow: 0 0 10px alpha(@red, 0.55);
+    box-shadow: 0 0 8px alpha(@red, 0.55);
 }
+
 #workspaces button.urgent {
     color: @bg;
     background: @orange;
@@ -115,6 +147,7 @@ tooltip label {
 #mode {
     color: @bg;
     background: @red;
+    border-color: @red;
     font-weight: 800;
     animation: pulse 1.2s ease-in-out infinite alternate;
 }
@@ -123,47 +156,40 @@ tooltip label {
 
 #window {
     color: @subtle;
-    padding-left: 12px;
-    border-left: 1px solid alpha(@red, 0.25);
-    border-radius: 0;
+    border-left: 2px solid @red;
+    border-radius: 0 5px 5px 0;
+    margin-left: 4px;
 }
-window#waybar.empty #window { border-left-color: transparent; }
 
-/* ═══ Center island ═════════════════════════════════════════════════════ */
+window#waybar.empty #window {
+    background: transparent;
+    border-color: transparent;
+}
+
+/* ─── Center ─────────────────────────────────────────────────────────── */
 #clock {
-    color: @fg;
+    color: @red;
     font-size: 14px;
     font-weight: 800;
     padding: 0 14px;
+    border-color: alpha(@red, 0.45);
+    text-shadow: 0 0 6px alpha(@red, 0.55);
 }
-#clock:hover { background: alpha(@red, 0.10); }
 
-#custom-media {
-    color: @fg;
-    padding-left: 12px;
-    border-left: 1px solid alpha(@red, 0.25);
-    border-radius: 0;
-}
-#custom-media.paused  { color: @muted; }
-#custom-media.stream  { color: @subtle; }
-#custom-media.stopped { padding: 0; margin: 0; border: none; }   /* hidden when idle */
+#custom-media { color: @fg; margin-left: 4px; }
+#custom-media.paused { color: @muted; }
+#custom-media.stream { color: @subtle; }
 
-/* ═══ Right island ══════════════════════════════════════════════════════ */
-/* status pills — each one only shows up when it has something to say */
+/* ─── Right ──────────────────────────────────────────────────────────── */
 #custom-recorder {
     color: @bg;
     background: @red;
+    border-color: @red;
     font-weight: 800;
-    margin: 4px 3px;
     animation: pulse 0.8s ease-in-out infinite alternate;
 }
-#custom-nightlight.on { color: @amber; }
-#idle_inhibitor.deactivated { color: alpha(@muted, 0.8); }
-#idle_inhibitor.activated   { color: @bg; background: @amber; }
-#custom-updates { color: @amber; }
 
-/* hardware drawer: CPU visible, RAM/temp/disk slide out on hover */
-#cpu { color: @fg; }
+/* hardware drawer: CPU in the chip, RAM / temp / disk slide out on hover */
 .hw-child { color: @subtle; }
 #cpu.warning, #memory.warning, #disk.warning { color: @amber; }
 #cpu.critical, #memory.critical, #disk.critical, #temperature.critical {
@@ -182,11 +208,19 @@ window#waybar.empty #window { border-left-color: transparent; }
     animation: pulse 0.6s ease-in-out infinite alternate;
 }
 
-/* tray drawer */
-#custom-tray-toggle { color: @muted; padding: 0 7px; }
-#tray { padding: 0 8px; }
+#custom-updates { color: @amber; }
+
+#custom-nightlight.on { color: @amber; }
+#idle_inhibitor.deactivated { color: @muted; }
+#idle_inhibitor.activated   { color: @red; }
+
+/* tray drawer: ‹ in the chip, app icons slide out on hover */
+#custom-tray-toggle { color: @muted; }
 #tray > .passive         { -gtk-icon-effect: dim; }
-#tray > .needs-attention { -gtk-icon-effect: highlight; background: alpha(@red, 0.25); }
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: alpha(@red, 0.25);
+}
 #tray menu {
     background: @bg_alt;
     border: 1px solid @border;
@@ -194,22 +228,32 @@ window#waybar.empty #window { border-left-color: transparent; }
 }
 #tray menu menuitem:hover { background: @red_deep; }
 
-#custom-notification { color: @fg; }
-#custom-settings     { color: @fg; font-size: 14px; }
+#custom-notification { color: @fg; padding: 0 11px; }
+#custom-settings     { color: @fg; padding: 0 11px; }
 #custom-settings:hover { color: @red; }
 
-/* power drawer: ⏻ sits flush with the island's right edge */
+/* power drawer: red-outlined chip; quick actions slide out on hover */
+#power {
+    background: @surface;
+    border: 1px solid alpha(@red, 0.45);
+    border-radius: 5px;
+    margin: 5px 5px 5px 2px;
+}
 #custom-power {
+    color: @red;
+    padding: 0 12px 0 11px;
+    border-radius: 4px;
+}
+#custom-power:hover {
     color: @bg;
     background: @red;
-    font-size: 14px;
-    padding: 0 13px 0 12px;
-    margin: 0;
-    border-radius: 0 9px 9px 0;
+    box-shadow: 0 0 10px alpha(@red, 0.6);
 }
-#custom-power:hover { background: @fg; }
-
-.power-child { color: @subtle; padding: 0 9px; }
+.power-child {
+    color: @subtle;
+    padding: 0 9px;
+    border-radius: 4px;
+}
 #custom-lock:hover, #custom-suspend:hover, #custom-logout:hover {
     color: @fg;
     background: alpha(@red, 0.12);
@@ -219,11 +263,12 @@ window#waybar.empty #window { border-left-color: transparent; }
     background: @red;
 }
 
-/* ═══ Animations ════════════════════════════════════════════════════════ */
+/* ─── Animations ─────────────────────────────────────────────────────── */
 @keyframes pulse {
     from { opacity: 1.0; }
     to   { opacity: 0.55; }
 }
+
 @keyframes blink-text {
     to { color: @fg; }
 }

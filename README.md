@@ -405,7 +405,12 @@ Waybar reloads its CSS when you save. For everything else press `Super + Shift +
 - **Logs:** `~/.local/state/crimson/sway.log` and `waybar.log`.
 - **Icons are boxes:** the Nerd Font is missing. Run `fc-list | grep -i "Iosevka Nerd"`, then `fc-cache -f`.
 - **NVIDIA (proprietary):** `sway-run` adds `--unsupported-gpu` and the usual env vars automatically. Use driver 555 or newer.
-- **Blurry apps:** they're running under XWayland, and their title shows an orange `[X]` in tabbed mode. Chrome/VS Code use `ELECTRON_OZONE_PLATFORM_HINT=auto`, which `sway-run` sets. For old Electron apps, add `--ozone-platform=wayland`.
+- **Blurry apps:** at a fractional scale (1.25, 1.5…), apps running through XWayland are drawn at 1× and stretched. Open **Settings → Which apps are blurry?** to see which windows run through XWayland and why. Common causes:
+  - **Snap VS Code**: its launcher forces `--ozone-platform=x11`. Install the `.deb` from Microsoft's apt repo instead (`~/remove-snap.sh` does this); your settings and extensions carry over.
+  - **Flatpak apps**: `flatpak override --user --socket=wayland --env=ELECTRON_OZONE_PLATFORM_HINT=auto <app-id>`
+  - **Old Chromium/Electron apps**: start them with `--ozone-platform-hint=auto` (Chrome: `chrome://flags` → "Preferred Ozone platform" → Auto).
+  - **Wrong session**: log in with **Sway (Crimson)**, not plain "Sway"; only `sway-run` sets the Wayland variables.
+- **Soft, fuzzy text at scale 1** (low-DPI screens): the config tells apps your panel is RGB (`output * subpixel rgb`) and switches GTK4 to classic hinting. If text shows coloured fringes, put `output * subpixel none` (or `bgr`) in `99-local.conf`.
 - **Screen sharing (Meet, Zoom, OBS) shows black:** check that `xdg-desktop-portal-wlr` is installed, then run `systemctl --user restart xdg-desktop-portal`.
 - **Find a window's `app_id` for a rule:** `swaymsg -t get_tree | jq '.. | select(.focused?) | {app_id, class: .window_properties.class}'`
 - **Back to i3:** pick the i3 session on the login screen. The old configs stay in `~/.config/i3` and in git history.

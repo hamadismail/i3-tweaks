@@ -1,5 +1,5 @@
 // ┌──────────────────────────────────────────────────────────────────────────┐
-// │  Waybar · "Crimson"  ·  one floating bar, left / center / right          │
+// │  Waybar · "Crimson"  ·  one floating bar of bordered chips               │
 // │  Author : Hamad Ismail (@hamadismail)                                    │
 // │  Docs   : https://github.com/Alexays/Waybar/wiki                         │
 // │                                                                          │
@@ -12,10 +12,10 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 38,
-  "margin-top": 8,
-  "margin-left": 10,
-  "margin-right": 10,
+  "height": 35,
+  "margin-top": 6,
+  "margin-left": 8,
+  "margin-right": 8,
   "spacing": 2,
   "reload_style_on_change": true,
 
@@ -32,15 +32,14 @@
   ],
   "modules-right": [
     "custom/recorder",
-    "custom/nightlight",
-    "idle_inhibitor",
+    "group/toggles",
     "custom/updates",
     "group/hardware",
     "network",
     "pulseaudio",
     "backlight",
     "battery",
-    "group/tray",
+    "group/systray",
     "custom/notification",
     "custom/settings",
     "group/power"
@@ -156,6 +155,12 @@
     "interval": 1,
     "signal": 8,
     "on-click": "~/.config/sway/scripts/record.sh area"
+  },
+
+  // Night light + caffeine share one chip (night light shows only while on)
+  "group/toggles": {
+    "orientation": "inherit",
+    "modules": ["custom/nightlight", "idle_inhibitor"]
   },
 
   "custom/nightlight": {
@@ -278,7 +283,7 @@
   },
 
   // Tray drawer: hover the arrow to reveal app icons
-  "group/tray": {
+  "group/systray": {
     "orientation": "inherit",
     "drawer": {
       "transition-duration": 300,
