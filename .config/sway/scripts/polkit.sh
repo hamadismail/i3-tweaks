@@ -39,6 +39,12 @@ case "${agent##*/}" in
     polkit-gnome-*|polkit-mate-*|lxpolkit) export GDK_BACKEND=x11 ;;
 esac
 
+# Polkit allows one agent per session. If another one is already running
+# (e.g. started by an XDG autostart entry), leave it alone instead of
+# fighting it in a restart loop.
+other_agent() { pgrep 'polkit-(gnome|mate|kde)-au|lxqt-policykit|lxpolkit' >/dev/null; }
+other_agent && exit 0
+
 # Only one supervisor per session
 lock="${XDG_RUNTIME_DIR:-/tmp}/crimson-polkit.lock"
 exec 9>"$lock"
@@ -51,6 +57,7 @@ while (( fails < 5 )); do
     "$agent"
     code=$?
     [[ $code -eq 0 ]] && exit 0                 # clean exit (session ending)
+    other_agent && exit 0                       # lost the race to another agent
     if (( $(date +%s) - start < 10 )); then fails=$((fails + 1)); else fails=0; fi
     echo "polkit.sh: ${agent##*/} exited ($code), restarting" >&2
     sleep 1
