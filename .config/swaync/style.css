@@ -3,6 +3,10 @@
    │  Reload live:  swaync-client --reload-css                              │
    └────────────────────────────────────────────────────────────────────────┘ */
 
+/* Active quick-action buttons (Wi-Fi, Bluetooth, night light, recording).
+   Written by ~/.config/sway/scripts/swaync-state.sh whenever a state changes. */
+@import url("state.css");
+
 @define-color bg       #0b0b0e;
 @define-color bg_alt   #111116;
 @define-color surface  #17171d;

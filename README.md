@@ -52,7 +52,7 @@ By **Hamad Ismail ([@hamadismail](https://github.com/hamadismail))**. This repo 
   - screenshots (full, area, window, or area → annotate in swappy), each saved *and* copied to the clipboard, with Open / Annotate / Show-in-folder buttons in the notification
   - screen recording with a pulsing `● REC 00:42` timer in the bar
   - color picker that copies the hex code and shows a swatch
-- **SwayNotificationCenter:** notification history, do-not-disturb, media controls, volume and brightness sliders, and a quick-action grid (its Wi-Fi and Bluetooth buttons open those menus).
+- **SwayNotificationCenter:** notification history, do-not-disturb, media controls, volume and brightness sliders, and a quick-action grid (its Wi-Fi and Bluetooth buttons open those menus; Wi-Fi, Bluetooth, night light and record light up red while they're on).
 - **SwayOSD** pop-ups for volume and brightness, falling back to notification progress bars.
 - **Lock & idle:** lock after 5 min, screens off after 10, lock before sleep, media paused on lock. The lock screen uses a blurred, darkened copy of your current wallpaper.
 - **foot terminal in server mode**, so new windows open instantly. Alacritty is configured as a fallback.
