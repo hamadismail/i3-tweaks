@@ -47,12 +47,12 @@ By **Hamad Ismail ([@hamadismail](https://github.com/hamadismail))**. This repo 
   - **status pills only when they matter:** recording timer, night light, caffeine, pending updates
 - **Settings hub** (⚙ on the bar, `Super + ,`, or the notification panel): one searchable menu for wallpaper, display scale, monitor layout, GTK theme, night light, timezone, time sync, power profile, input method, updates, Wi-Fi, Bluetooth, audio, do not disturb, config files, logs and more. Each entry shows its current state.
 - **Searchable keybinding cheatsheet** (`Super + /`). Built from comments in the sway config, so it never goes stale. Pressing Enter runs the selected action.
-- **Rofi 2 menus:** app launcher, run, window switcher (all workspaces), clipboard history with delete and wipe, emoji picker, wallpaper picker with thumbnails, power menu with confirmation.
+- **Rofi 2 menus:** app launcher, run, window switcher (all workspaces), clipboard history with delete and wipe, emoji picker, wallpaper picker with thumbnails, power menu with confirmation, and a GNOME-style network menu (Wi-Fi list with signal bars and password prompt, wired connections and profiles, saved networks).
 - **Capture tools:**
   - screenshots (full, area, window, or area → annotate in swappy), each saved *and* copied to the clipboard, with Open / Annotate / Show-in-folder buttons in the notification
   - screen recording with a pulsing `● REC 00:42` timer in the bar
   - color picker that copies the hex code and shows a swatch
-- **SwayNotificationCenter:** notification history, do-not-disturb, media controls, volume and brightness sliders, and a quick-action grid.
+- **SwayNotificationCenter:** notification history, do-not-disturb, media controls, volume and brightness sliders, and a quick-action grid (its Wi-Fi button opens the network menu).
 - **SwayOSD** pop-ups for volume and brightness, falling back to notification progress bars.
 - **Lock & idle:** lock after 5 min, screens off after 10, lock before sleep, media paused on lock. The lock screen uses a blurred, darkened copy of your current wallpaper.
 - **foot terminal in server mode**, so new windows open instantly. Alacritty is configured as a fallback.
@@ -321,7 +321,7 @@ cp ~/.config/sway/extras/swayfx.conf ~/.config/sway/config.d/90-swayfx.conf
 | Clock | date format | calendar mode | timezone menu | months |
 | Media | play/pause | next | previous | next / previous |
 | CPU (hover: RAM · temp · disk) | btop | | | |
-| Network | toggle speed ↔ SSID | nmtui | | |
+| Network | toggle speed ↔ SSID | network menu | | |
 | Volume | pavucontrol | mute | mic mute | volume |
 | Brightness | | | | brightness |
 | Updates | upgrade in terminal | | | |

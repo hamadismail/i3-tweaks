@@ -55,7 +55,7 @@ menu_main() {
     row packages   $'' "Update system packages"
 
     sec "connectivity"
-    row network    $'' "Wi-Fi & network"            "nmtui"
+    row network    $'' "Wi-Fi & network"            "networks · wired"
     have nm-connection-editor && row netadv $'' "Network connections (advanced)"
     have blueman-manager      && row bt     $'' "Bluetooth"
     have pavucontrol          && row audio  $'' "Audio devices & volume"
@@ -127,7 +127,7 @@ case "$id" in
     crimson)   term_hold "cd '$repo' && ./update.sh" ;;
     packages)  exec "$S/term.sh" --float ~/.config/waybar/scripts/updates.sh run ;;
 
-    network)   exec "$S/term.sh" --float nmtui ;;
+    network)   exec "$S/network.sh" ;;
     netadv)    exec nm-connection-editor ;;
     bt)        exec blueman-manager ;;
     audio)     exec pavucontrol ;;

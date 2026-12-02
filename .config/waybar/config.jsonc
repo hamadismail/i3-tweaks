@@ -236,10 +236,10 @@
     "format-linked": "<span color='#ff6b35'></span> no ip",
     "format-disconnected": "<span color='#ff6b35'></span> offline",
     "format-alt": "<span color='#ff2a4f'></span> {essid} {signalStrength}%",
-    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname}  {ipaddr}/{cidr}\n▼ {bandwidthDownBits}  ▲ {bandwidthUpBits}\nclick: name ⇄ speed · right: Wi-Fi menu",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname}  {ipaddr}/{cidr}\n▼ {bandwidthDownBits}  ▲ {bandwidthUpBits}\nclick: name ⇄ speed · right: network menu",
     "tooltip-format-ethernet": "{ifname}  {ipaddr}/{cidr}\n▼ {bandwidthDownBits}  ▲ {bandwidthUpBits}\nright-click: network menu",
     "tooltip-format-disconnected": "Disconnected · right-click: network menu",
-    "on-click-right": "~/.config/sway/scripts/term.sh --float nmtui"
+    "on-click-right": "~/.config/sway/scripts/network.sh"
   },
 
   "pulseaudio": {
