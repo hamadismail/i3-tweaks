@@ -1,0 +1,11 @@
+# xdg-desktop-portal-wlr · screen sharing on Sway (Zoom, Meet, Discord, OBS…)
+# Reload: systemctl --user restart xdg-desktop-portal-wlr
+#
+# Without this, the portal asks with slurp: the screen dims and waits for a
+# click on a monitor, with no hint, which looks like a frozen share.
+# share-picker.sh shares the only monitor right away, or asks with rofi.
+
+[screencast]
+chooser_type=dmenu
+chooser_cmd=$HOME/.config/sway/scripts/share-picker.sh
+max_fps=30

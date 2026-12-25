@@ -63,6 +63,7 @@ By **Hamad Ismail ([@hamadismail](https://github.com/hamadismail))**. This repo 
   - Ctrl+R fuzzy history
   - transient Starship prompt (scrollback keeps only `❯ cmd`)
   - zoxide-powered `cd`
+- **Dialogs float.** Confirmations, prompts, sign-in popups and Zoom's many windows open floating and centred, even from apps that don't mark them as dialogs (`scripts/autofloat.sh` floats any new window asking for 960×720 or less). Screen-sharing bars (Zoom's "Stop Share", Chrome/Meet, Firefox) stay on top on every workspace.
 - **Drop-down terminal** (`Super + \``), autotiling (spiral splits), passthrough mode for VMs, live gaps mode with a zen preset.
 - **One palette everywhere:** sway, waybar, rofi, swaync, swayosd, swaylock, alacritty, btop, starship, fastfetch, fzf, zsh syntax highlighting, GTK3 and GTK4/libadwaita, Flatpak, and the LightDM or tuigreet login screen.
 - **Optional SwayFX** adds blur, shadows, rounded corners and inactive-window dimming. It is enabled automatically when detected.
@@ -396,6 +397,8 @@ Waybar reloads its CSS when you save. For everything else press `Super + Shift +
 
 ## 🩺 Troubleshooting
 
+- **Zoom screen sharing (black screen, can't stop sharing):** Zoom needs `enableWaylandShare=true` in `zoomus.conf`; `scripts/app-tweaks.sh` sets it at login (quit Zoom first, it rewrites the file on exit). The share toolbar with **Stop Share** floats on top on every workspace; `Alt + S` in Zoom also stops sharing. With one monitor the portal shares it at once; with several, a menu asks which.
+- **A dialog still opens as a tile, or a main window floats:** `Super + Shift + Space` toggles it. To change what counts as small, set `AUTOFLOAT_MAX` (default `960x720`) or `AUTOFLOAT_SKIP` (an app_id/class regex) before `autofloat.sh` in `30-autostart.conf`, or add a `for_window` rule in `60-rules.conf`.
 - **Blurry at scale 1.25 on a normal screen:** fractional scaling resamples pixels, which shows on low/medium-DPI screens. Use scale 1 and `Super + o` → **text 125%** instead: GTK text scaling + `Xft.dpi` make apps draw larger natively, the way X11/i3 did.
 - **Everything is tiny on a laptop:** the panel is high-resolution and Sway starts at scale 1. Press `Super + o` and pick a scale, or put `output eDP-1 scale 1.5` in `~/.config/sway/config.d/99-local.conf`. Apps that look blurry after scaling are XWayland apps (see below).
 - **Brightness keys do nothing:**
